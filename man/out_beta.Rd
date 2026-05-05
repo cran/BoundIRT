@@ -7,12 +7,15 @@
   The object returned by \code{fitBIRT} containing the results of a zero inflated beta IRT model fit to the Abasement data of the Adjectives Check List (ACL; Gough & Heilbrun, 1980). The Abasement scale has been analyzed using a zero-one inflated beta IRT model by Molenaar et al. (2022). See Table 10 for the model fit statistics of all ACL subscales including the Abasement subscale and see Table 11 for the parameter estimates of the Abasement scale. Note that the estimates in \code{out_beta} and the subsequent model fit statistics obtained using \code{bridgeBIRT} are based on a zero inflated model only, therefore, results are slightly different.}
 
 \format{
-A \code{BoundIR} object obtained using
+A \code{BoundIRT} object obtained using
 
-\code{
-z=data(Abasement)
-out_beta=fitBIRT(z,model="beta")}
+\code{set.seed(1310)}
+
+\code{data(Abasement)}
+
+\code{out_beta=fitBIRT(Abasement,model="beta")}
 }
+
 \references{
 Gough, H. G., & Heilbrun, A. B. (1980). \emph{The adjective check list, manual 1980 Edition}.
 Consulting Psychologists Press.
@@ -29,7 +32,11 @@ Molenaar, D., Cúri, M., & Bazán, J.L. (2022). Zero and One Inflated Item Respo
 
 \code{\link{coef.BoundIRT}} to extract item parameter estimates from a \code{BoundIRT} object.
 
-\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object. Additionally provides the WAIS, and DIC for model fit assessment.
+\code{\link{loglikBIRT}} to calculate the log-likelihood for each person and each posterior sample. Needed to calculate WAIC and LOOIC for a given model.
+
+\code{\link{repBIRT}} to simulate replicated datasets using (a subset of) the posterior parameter samples. For posterior predictive model checking.
+
+\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object.
 
 \code{\link{latregBIRT}} to conduct a latent regression of the person parameters on some observed predictor variables.
 

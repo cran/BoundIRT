@@ -29,7 +29,7 @@
 
 \code{\link{coef.BoundIRT}} to extract item parameter estimates from a \code{BoundIRT} object.
 
-\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object. Additionally provides the WAIS, and DIC for model fit assessment.
+\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object.
 
 \code{\link{latregBIRT}} to conduct a latent regression of the person parameters on some observed predictor variables.
 
@@ -38,7 +38,7 @@
 }
 \examples{
 
-  # read in the pre-estimated objects containing the Ambasement results
+  # read in the pre-estimated object containing the Abasement results
   data(out_beta)
 
   coef(out_beta)

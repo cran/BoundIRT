@@ -27,33 +27,37 @@ namespace model_SimplexIRT_namespace {
 using stan::model::model_base_crtp;
 using namespace stan::math;
 stan::math::profile_map profiles__;
-static constexpr std::array<const char*, 28> locations_array__ =
+static constexpr std::array<const char*, 32> locations_array__ =
   {" (found before start of program)",
-  " (in 'string', line 12, column 2 to column 18)",
-  " (in 'string', line 13, column 2 to column 19)",
-  " (in 'string', line 14, column 2 to column 21)",
-  " (in 'string', line 15, column 2 to column 23)",
-  " (in 'string', line 18, column 2 to column 45)",
-  " (in 'string', line 19, column 2 to column 41)",
-  " (in 'string', line 22, column 2 to column 21)",
-  " (in 'string', line 23, column 2 to column 22)",
-  " (in 'string', line 24, column 2 to column 24)",
-  " (in 'string', line 25, column 2 to column 20)",
-  " (in 'string', line 28, column 23 to column 98)",
-  " (in 'string', line 28, column 6 to column 98)",
-  " (in 'string', line 27, column 4 to line 28, column 98)",
-  " (in 'string', line 26, column 2 to line 28, column 98)",
+  " (in 'string', line 17, column 2 to column 18)",
+  " (in 'string', line 18, column 2 to column 19)",
+  " (in 'string', line 19, column 2 to column 21)",
+  " (in 'string', line 20, column 2 to column 23)",
+  " (in 'string', line 23, column 2 to column 45)",
+  " (in 'string', line 24, column 2 to column 41)",
+  " (in 'string', line 27, column 2 to column 21)",
+  " (in 'string', line 28, column 2 to column 22)",
+  " (in 'string', line 29, column 2 to column 24)",
+  " (in 'string', line 30, column 2 to column 21)",
+  " (in 'string', line 33, column 23 to column 98)",
+  " (in 'string', line 33, column 6 to column 98)",
+  " (in 'string', line 32, column 4 to line 33, column 98)",
+  " (in 'string', line 31, column 2 to line 33, column 98)",
   " (in 'string', line 7, column 2 to column 17)",
   " (in 'string', line 8, column 2 to column 19)",
   " (in 'string', line 9, column 9 to column 10)",
   " (in 'string', line 9, column 11 to column 14)",
   " (in 'string', line 9, column 2 to column 18)",
-  " (in 'string', line 12, column 9 to column 10)",
-  " (in 'string', line 13, column 9 to column 12)",
-  " (in 'string', line 14, column 9 to column 12)",
-  " (in 'string', line 15, column 9 to column 12)",
-  " (in 'string', line 18, column 18 to column 21)",
-  " (in 'string', line 19, column 18 to column 21)",
+  " (in 'string', line 11, column 2 to column 19)",
+  " (in 'string', line 12, column 2 to column 19)",
+  " (in 'string', line 13, column 2 to column 19)",
+  " (in 'string', line 14, column 2 to column 19)",
+  " (in 'string', line 17, column 9 to column 10)",
+  " (in 'string', line 18, column 9 to column 12)",
+  " (in 'string', line 19, column 9 to column 12)",
+  " (in 'string', line 20, column 9 to column 12)",
+  " (in 'string', line 23, column 18 to column 21)",
+  " (in 'string', line 24, column 18 to column 21)",
   " (in 'string', line 3, column 8 to column 109)",
   " (in 'string', line 2, column 50 to line 4, column 7)"};
 template <bool propto__, typename T0__, typename T1__, typename T2__,
@@ -76,7 +80,7 @@ simplx_lpdf(const T0__& y, const T1__& mu, const T2__& si2, std::ostream*
   // suppress unused var warning
   (void) DUMMY_VAR__;
   try {
-    current_statement__ = 26;
+    current_statement__ = 30;
     return ((-.5 * ((((stan::math::log(2) +
            stan::math::log(stan::math::pi())) + stan::math::log(si2)) + (3 *
            stan::math::log(y))) + (3 * stan::math::log((1 - y))))) - ((1 *
@@ -92,6 +96,10 @@ private:
   int N;
   int nit;
   Eigen::Matrix<double,-1,-1> z_data__;
+  double sT;
+  double sA;
+  double sB;
+  double sP;
   Eigen::Map<Eigen::Matrix<double,-1,-1>> z{nullptr, 0, 0};
 public:
   ~model_SimplexIRT() {}
@@ -161,16 +169,48 @@ public:
         }
       }
       current_statement__ = 20;
-      stan::math::validate_non_negative_index("theta", "N", N);
+      context__.validate_dims("data initialization", "sT", "double",
+        std::vector<size_t>{});
+      sT = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 20;
+      sT = context__.vals_r("sT")[(1 - 1)];
+      current_statement__ = 20;
+      stan::math::check_greater_or_equal(function__, "sT", sT, 0);
       current_statement__ = 21;
-      stan::math::validate_non_negative_index("beta", "nit", nit);
+      context__.validate_dims("data initialization", "sA", "double",
+        std::vector<size_t>{});
+      sA = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 21;
+      sA = context__.vals_r("sA")[(1 - 1)];
+      current_statement__ = 21;
+      stan::math::check_greater_or_equal(function__, "sA", sA, 0);
       current_statement__ = 22;
-      stan::math::validate_non_negative_index("ln_phi", "nit", nit);
+      context__.validate_dims("data initialization", "sB", "double",
+        std::vector<size_t>{});
+      sB = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 22;
+      sB = context__.vals_r("sB")[(1 - 1)];
+      current_statement__ = 22;
+      stan::math::check_greater_or_equal(function__, "sB", sB, 0);
       current_statement__ = 23;
-      stan::math::validate_non_negative_index("ln_alpha", "nit", nit);
+      context__.validate_dims("data initialization", "sP", "double",
+        std::vector<size_t>{});
+      sP = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 23;
+      sP = context__.vals_r("sP")[(1 - 1)];
+      current_statement__ = 23;
+      stan::math::check_greater_or_equal(function__, "sP", sP, 0);
       current_statement__ = 24;
-      stan::math::validate_non_negative_index("alpha", "nit", nit);
+      stan::math::validate_non_negative_index("theta", "N", N);
       current_statement__ = 25;
+      stan::math::validate_non_negative_index("beta", "nit", nit);
+      current_statement__ = 26;
+      stan::math::validate_non_negative_index("ln_phi", "nit", nit);
+      current_statement__ = 27;
+      stan::math::validate_non_negative_index("ln_alpha", "nit", nit);
+      current_statement__ = 28;
+      stan::math::validate_non_negative_index("alpha", "nit", nit);
+      current_statement__ = 29;
       stan::math::validate_non_negative_index("phi", "nit", nit);
     } catch (const std::exception& e) {
       stan::lang::rethrow_located(e, locations_array__[current_statement__]);
@@ -237,13 +277,13 @@ public:
       stan::math::check_greater_or_equal(function__, "phi", phi, 0);
       {
         current_statement__ = 7;
-        lp_accum__.add(stan::math::normal_lpdf<propto__>(beta, 0, 10));
+        lp_accum__.add(stan::math::normal_lpdf<propto__>(beta, 0, sB));
         current_statement__ = 8;
-        lp_accum__.add(stan::math::normal_lpdf<propto__>(ln_phi, 0, 10));
+        lp_accum__.add(stan::math::normal_lpdf<propto__>(ln_phi, 0, sP));
         current_statement__ = 9;
-        lp_accum__.add(stan::math::normal_lpdf<propto__>(ln_alpha, 0, 10));
+        lp_accum__.add(stan::math::normal_lpdf<propto__>(ln_alpha, 0, sA));
         current_statement__ = 10;
-        lp_accum__.add(stan::math::normal_lpdf<propto__>(theta, 0, 1));
+        lp_accum__.add(stan::math::normal_lpdf<propto__>(theta, 0, sT));
         current_statement__ = 14;
         for (int p = 1; p <= N; ++p) {
           current_statement__ = 13;

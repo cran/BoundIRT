@@ -9,18 +9,18 @@
 
 \usage{
 \method{plot}{BoundIRT}(x,
-                        what=c("icc","iic","tic","density"),
-                        items=NULL,
-                        seperate=FALSE,
-                        range=c(-3,3),
-                        by=.001,
-                        ymax=NULL,
-                        xlab=NULL,
-                        ylab=NULL,
-                        main=NULL,
-                        col=NULL,
-                        lwd_prob=2,
-                        ...)
+     what=c("icc","iic","tic","density"),
+     items=NULL,
+     separate=FALSE,
+     range=c(-3,3),
+     by=.001,
+     ymax=NULL,
+     xlab=NULL,
+     ylab=NULL,
+     main=NULL,
+     col=NULL,
+     lwd_prob=2,
+     ...)
 }
 \arguments{
 
@@ -34,7 +34,7 @@
               \item{"density"}{The model implied density for the observed data.}
         }}
     \item{items}{A numeric vector indicating which items to consider for the plots. If NULL all items are plotted (default). If \code{items} is provided and \code{what="tic"}, the test information is based only on these items.}
-    \item{seperate}{If \code{seperate=TRUE} the different items are depicted in seperate plots}
+    \item{separate}{If \code{separate=TRUE} the different items are depicted in separate plots}
     \item{range}{Range of the latent variable on the x-axis. Argument will be neglected for \code{what="density"}.}
     \item{by}{increment for the x-axis of the plot.}
     \item{ymax}{Specify the maximum value for the y-axis. For multiple items, this can be an array of size length(items), or a single value      for all items.}
@@ -60,7 +60,11 @@
 
 \code{\link{coef.BoundIRT}} to extract item parameter estimates from a \code{BoundIRT} object.
 
-\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object. Additionally provides the WAIS, and DIC for model fit assessment.
+\code{\link{loglikBIRT}} to calculate the log-likelihood for each person and each posterior sample. Needed to calculate WAIC and LOOIC for a given model.
+
+\code{\link{repBIRT}} to simulate replicated datasets using (a subset of) the posterior parameter samples. For posterior predictive model checking.
+
+\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object.
 
 \code{\link{latregBIRT}} to conduct a latent regression of the person parameters on some observed predictor variables.
 

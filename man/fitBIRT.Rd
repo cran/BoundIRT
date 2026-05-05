@@ -16,6 +16,7 @@ fitBIRT(z,
         iter=2000,
         warmup=NULL,
         nchains=1,
+        prior=NULL,
         silent=FALSE,
         ...)
 }
@@ -33,7 +34,7 @@ fitBIRT(z,
         }}
     \item{inflated}{A character string indicating the kind of inflation to use. The options are:
         \describe{
-              \item{"auto"}{(Default) Zero and one inflation parameters are only added for items that actual contain zero and/or one scores               .}
+              \item{"auto"}{(Default) Zero and one inflation parameters are only added for items that actually contain zero and/or one scores               .}
               \item{"zero"}{Zero inflation parameters are estimated for all items.}
               \item{"one"}{One inflation parameters are estimated for all items.}
               \item{"both"}{Zero and one inflation parameters are estimated for all items.}
@@ -43,14 +44,15 @@ fitBIRT(z,
   \item{iter}{Number of MCMC samples to draw, including warmup samples}
   \item{warmup}{Number of warmup samples. Default is floor(iter/2)}
   \item{nchains}{Number of MCMC chains to use. Default is 1.}
+  \item{prior}{If \code{NULL}, the default priors are being used. Otherwise a list can be specified giving the prior standard deviation of (some of) the parameters. See \bold{Details}}
   \item{silent}{If TRUE no details are displayed during estimation}
 
-  \item{...}{Additional arguments to pass to \code{rstan::samping()}}
+  \item{...}{Additional arguments to pass to \code{rstan::sampling()}}
 
   }
 
 \details{
-  Function \code{fitBIRT} fits the models discussed by Molenaar et al. (2022) including the facilities for zero and/or one inflation. If \eqn{\alpha_{i}}, \eqn{\beta_{i}}, and \eqn{\phi{i}} are respectively the discrimination, easiness, and dispersion parameters of item \code{i}, \eqn{\theta_{p}} is the latent variable position of subject \code{p}, and \eqn{z_{pi}} is the bounded continuous item score of subject \code{p} on item \code{i}, then the different models can be given as follows:
+  Function \code{fitBIRT} fits the models discussed by Molenaar et al. (2022) including the facilities for zero and/or one inflation. If \eqn{\alpha_{i}}, \eqn{\beta_{i}}, and \eqn{\phi_{i}} are respectively the discrimination, easiness, and dispersion parameters of item \code{i}, \eqn{\theta_{p}} is the latent variable position of subject \code{p}, and \eqn{z_{pi}} is the bounded continuous item score of subject \code{p} on item \code{i}, then the different models can be given as follows:
 
   \describe{
   \item{\bold{Beta model}}{
@@ -79,15 +81,22 @@ fitBIRT(z,
 
   To these models, zero and/or one inflation can be added as follows:
 
-  \eqn{A = P(z_{pi}=0|\theta_{p}) = 1/(1+\exp(-(\gamma_{0i}-\alpha_{i}*\theta_{p})))}
+  \eqn{A = P(z_{pi}=0|\theta_{p}) = 1/(1+\exp(-(\gamma_{0i}-\alpha_{i}\theta_{p})))}
 
-  \eqn{B = P(z_{pi}=1|\theta_{p}) = 1-1/(1+\exp(-(\gamma_{1i}-\alpha_{i}*\theta_{p})))}
+  \eqn{B = P(z_{pi}=1|\theta_{p}) = 1-1/(1+\exp(-(\gamma_{1i}-\alpha_{i}\theta_{p})))}
 
-  where \eqn{\gamma_{0i}} and \eqn{\gamma_{1i}} model the amount of zero and one inflation respectively. The conventional models above are accomodated as follows:
+  where \eqn{\gamma_{0i}} and \eqn{\gamma_{1i}} model the amount of zero and one inflation respectively. The conventional models above are accommodated as follows:
 
-  \eqn{f(z_{pi}|\theta_{p}) = [ (1-B) - A ] \times k(z_{pi}|\theta_{p})}
+  \eqn{f(z_{pi}|\theta_{p}) = A} for \eqn{z_{pi}=0}
+
+  \eqn{f(z_{pi}|\theta_{p}) = B} for \eqn{z_{pi}=1}
+
+  \eqn{f(z_{pi}|\theta_{p}) = [ (1-B) - A ] \times k(z_{pi}|\theta_{p})} for \eqn{z_{pi}\in(0,1)}
+
 
   where \eqn{k(.)} is the distribution according to the conventional model above. See Molenaar et al. (2022) for details.
+
+  In estimating the models above, normal priors are specified for \eqn{\theta_p, \log(\alpha_i), \beta_i, \log(\phi_i), \gamma_{0i}, \text{and } \gamma_{1i}}. All priors have mean 0, and by default, a standard deviation of 1 for \eqn{\theta_p} (for identification purposes) and 10 for the other parameters. Changing (one of) the defaults involves specifying a list with elements \code{sT, sA, sB, sP} and/or \code{sG}, which overrides the default. It is thus possible to stick to the defaults, but change the prior standard deviation for \eqn{\log\alpha_i} and  \eqn{\beta_i} by using for instance \code{prior=list(sA=5,sB=5)}. Note that setting \code{sG} affects both the prior of \eqn{\gamma_{0i} \text{ and } \gamma_{1i}}.
 }
 }
 }
@@ -96,7 +105,9 @@ fitBIRT(z,
    \item{ output}{The posterior means and standard deviations of the item parameters.}
    \item{ theta}{The posterior means and standard deviations of the person parameters.}
    \item{ mcmc}{ The \code{stanfit} object containing all sampling results. See \code{\link[rstan:stanfit-class]{stanfit}}.}
-For the \code{BoundIRT} object, the following mehtods are available:
+    \item{ prior}{ The prior standard deviations used in the list format discussed above.}
+
+For the \code{BoundIRT} object, the following methods are available:
   \item{summary.BoundIRT}{which gives the default \code{rstan} summary overview of the parameters.}
   \item{plot.BoundIRT}{which provides various IRT plotting facilities, see \code{\link{plot.BoundIRT}}}
   \item{print.BoundIRT}{which gives the posterior means and standard deviations of the item parameters.}
@@ -123,9 +134,8 @@ Noel, Y., & Dauvier, B. (2007). A beta item response model for continuous bounde
 responses. \emph{Applied Psychological Measurement}, \bold{31}(1), 47-73.
 \doi{10.1177/0146621605287691}
 
-Samejima, F. (1969). \emph{Psychometric monograph: Vol. 17. Estimation of ability using a
-response pattern of graded scores}. The Psychometric Society.
-\doi{10.1007/BF03372160}
+Samejima, F. (1973). Homogeneous case of the continuous response model. \emph{Psychometrika},
+\bold{38}(2), 203-219.\doi{10.1007/BF02291114}
 
 Stan Development Team (2025). RStan: the R interface to Stan. R package version 2.32.7.
 \url{https://mc-stan.org/}
@@ -140,7 +150,11 @@ Stan Development Team (2025). RStan: the R interface to Stan. R package version 
 
 \code{\link{coef.BoundIRT}} to extract item parameter estimates from a \code{BoundIRT} object.
 
-\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object. Additionally provides the Watanabe–Akaike information criterion (WAIC), the deviance information criterion (DIC) for model fit assessment.
+\code{\link{loglikBIRT}} to calculate the log-likelihood for each person and each posterior sample. Needed to calculate WAIC and LOOIC for a given model.
+
+\code{\link{repBIRT}} to simulate replicated datasets using (a subset of) the posterior parameter samples. For posterior predictive model checking.
+
+\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object.
 
 \code{\link{latregBIRT}} to conduct a latent regression of the person parameters on some observed predictor variables.
 

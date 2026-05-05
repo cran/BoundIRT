@@ -18,7 +18,8 @@ model by Samejima (1973), the unbounded normal model by Mellenbergh (1994),
 and the Simplex IRT model by Flores et al. (2020). All models can be
 fitted with or without zero-one inflation (Molenaar et al., 2022).
 Model fit comparisons can be conducted using the Watanabe–Akaike information criterion (WAIC),
-the deviance information criterion (DIC), and the fully marginalized likelihood (i.e., Bayes factors).
+the leave-one-out cross-validation information criterion (LOOIC), and the fully marginalized likelihood
+(i.e., Bayes factors).
 }
 \references{
 Flores, S., Bazan, J.L., & Bolfarine, H. (2020). A hierarchical
@@ -39,9 +40,8 @@ Noel, Y., & Dauvier, B. (2007). A beta item response model for continuous
 bounded responses. \emph{Applied Psychological Measurement}, \bold{31}(1),
 47-73. \doi{10.1177/0146621605287691}
 
-Samejima, F. (1969). \emph{Psychometric monograph: Vol. 17. Estimation of
-ability using a response pattern of graded scores}. The Psychometric Society.
-\doi{10.1007/BF03372160}
+Samejima, F. (1973). Homogeneous case of the continuous response model. \emph{Psychometrika},
+\bold{38}(2), 203-219.\doi{10.1007/BF02291114}
 
 Stan Development Team (2025). RStan: the R interface to Stan. R package
 version 2.32.7. \url{https://mc-stan.org/}

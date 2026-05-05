@@ -7,8 +7,13 @@ iccBIRT=function(theta,alpha,beta,phi,gamma0=NULL,gamma1=NULL,model=c("beta","sa
     stop("Item parameters should be of length 1")
 
 
-  if(model%in%c("beta","samejima","simplex"))
+  if(model%in%c("beta","simplex"))
     out=(stats::plogis(gamma1-alpha*theta) - stats::plogis(gamma0-alpha*theta))*stats::plogis(alpha*theta+beta)+(1-stats::plogis(gamma1-alpha*theta))
+
+  if(model=="samejima")
+    out=(stats::plogis(gamma1-alpha*theta) - stats::plogis(gamma0-alpha*theta))*
+        SB_mean(-(alpha*theta+beta)/sqrt(phi),1/sqrt(phi))+
+        (1-stats::plogis(gamma1-alpha*theta))
 
   if(model=="normal")
     out=(stats::plogis(gamma1-alpha*theta) - stats::plogis(gamma0-alpha*theta))*(alpha*theta+beta)+(1-stats::plogis(gamma1-alpha*theta))

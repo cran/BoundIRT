@@ -27,72 +27,73 @@ namespace model_BetaIRT_inf_namespace {
 using stan::model::model_base_crtp;
 using namespace stan::math;
 stan::math::profile_map profiles__;
-static constexpr std::array<const char*, 85> locations_array__ =
+static constexpr std::array<const char*, 92> locations_array__ =
   {" (found before start of program)",
-  " (in 'string', line 11, column 4 to column 20)",
-  " (in 'string', line 12, column 4 to column 21)",
-  " (in 'string', line 13, column 4 to column 23)",
-  " (in 'string', line 14, column 4 to column 25)",
-  " (in 'string', line 15, column 4 to column 31)",
-  " (in 'string', line 16, column 4 to column 30)",
-  " (in 'string', line 19, column 4 to column 47)",
-  " (in 'string', line 20, column 4 to column 23)",
-  " (in 'string', line 21, column 4 to column 23)",
-  " (in 'string', line 23, column 27 to column 43)",
-  " (in 'string', line 23, column 8 to column 43)",
-  " (in 'string', line 24, column 27 to column 62)",
-  " (in 'string', line 24, column 8 to column 62)",
-  " (in 'string', line 25, column 26 to column 41)",
-  " (in 'string', line 25, column 8 to column 41)",
-  " (in 'string', line 26, column 26 to column 60)",
-  " (in 'string', line 26, column 8 to column 60)",
-  " (in 'string', line 22, column 19 to line 27, column 4)",
-  " (in 'string', line 22, column 4 to line 27, column 4)",
-  " (in 'string', line 30, column 11 to column 14)",
-  " (in 'string', line 30, column 4 to column 36)",
-  " (in 'string', line 31, column 11 to column 14)",
-  " (in 'string', line 31, column 4 to column 37)",
-  " (in 'string', line 33, column 25 to column 63)",
-  " (in 'string', line 33, column 6 to column 63)",
-  " (in 'string', line 34, column 24 to column 74)",
-  " (in 'string', line 34, column 62 to column 71)",
-  " (in 'string', line 34, column 6 to column 74)",
-  " (in 'string', line 32, column 19 to line 35, column 5)",
-  " (in 'string', line 32, column 4 to line 35, column 5)",
-  " (in 'string', line 36, column 4 to column 23)",
-  " (in 'string', line 37, column 4 to column 24)",
-  " (in 'string', line 38, column 4 to column 26)",
-  " (in 'string', line 39, column 4 to column 22)",
-  " (in 'string', line 42, column 7 to column 33)",
-  " (in 'string', line 63, column 12 to column 44)",
-  " (in 'string', line 64, column 12 to column 28)",
-  " (in 'string', line 62, column 22 to line 65, column 10)",
-  " (in 'string', line 62, column 9 to line 65, column 10)",
-  " (in 'string', line 67, column 12 to column 44)",
-  " (in 'string', line 68, column 12 to column 30)",
-  " (in 'string', line 66, column 22 to line 69, column 10)",
-  " (in 'string', line 66, column 9 to line 69, column 10)",
-  " (in 'string', line 61, column 11 to line 70, column 8)",
-  " (in 'string', line 45, column 11 to column 43)",
-  " (in 'string', line 46, column 11 to column 43)",
-  " (in 'string', line 47, column 11 to column 30)",
-  " (in 'string', line 44, column 44 to line 48, column 10)",
-  " (in 'string', line 44, column 9 to line 48, column 10)",
-  " (in 'string', line 50, column 10 to column 42)",
-  " (in 'string', line 51, column 10 to column 28)",
-  " (in 'string', line 49, column 43 to line 52, column 9)",
-  " (in 'string', line 49, column 8 to line 52, column 9)",
-  " (in 'string', line 54, column 11 to column 43)",
-  " (in 'string', line 55, column 11 to column 27)",
-  " (in 'string', line 53, column 44 to line 56, column 10)",
-  " (in 'string', line 53, column 9 to line 56, column 10)",
-  " (in 'string', line 57, column 9 to line 59, column 39)",
-  " (in 'string', line 43, column 49 to line 60, column 8)",
-  " (in 'string', line 43, column 7 to line 70, column 8)",
-  " (in 'string', line 41, column 22 to line 71, column 6)",
-  " (in 'string', line 41, column 7 to line 71, column 6)",
-  " (in 'string', line 40, column 18 to line 72, column 4)",
-  " (in 'string', line 40, column 5 to line 72, column 4)",
+  " (in 'string', line 16, column 4 to column 20)",
+  " (in 'string', line 17, column 4 to column 21)",
+  " (in 'string', line 18, column 4 to column 23)",
+  " (in 'string', line 19, column 4 to column 25)",
+  " (in 'string', line 20, column 4 to column 26)",
+  " (in 'string', line 21, column 4 to column 25)",
+  " (in 'string', line 24, column 4 to column 47)",
+  " (in 'string', line 25, column 4 to column 43)",
+  " (in 'string', line 26, column 4 to column 28)",
+  " (in 'string', line 27, column 4 to column 28)",
+  " (in 'string', line 29, column 27 to column 48)",
+  " (in 'string', line 29, column 8 to column 48)",
+  " (in 'string', line 30, column 27 to column 62)",
+  " (in 'string', line 30, column 8 to column 62)",
+  " (in 'string', line 31, column 26 to column 46)",
+  " (in 'string', line 31, column 8 to column 46)",
+  " (in 'string', line 32, column 26 to column 60)",
+  " (in 'string', line 32, column 8 to column 60)",
+  " (in 'string', line 28, column 19 to line 33, column 4)",
+  " (in 'string', line 28, column 4 to line 33, column 4)",
+  " (in 'string', line 36, column 11 to column 14)",
+  " (in 'string', line 36, column 4 to column 36)",
+  " (in 'string', line 37, column 11 to column 14)",
+  " (in 'string', line 37, column 4 to column 37)",
+  " (in 'string', line 39, column 25 to column 58)",
+  " (in 'string', line 39, column 6 to column 58)",
+  " (in 'string', line 40, column 24 to column 74)",
+  " (in 'string', line 40, column 57 to column 71)",
+  " (in 'string', line 40, column 6 to column 74)",
+  " (in 'string', line 38, column 19 to line 41, column 5)",
+  " (in 'string', line 38, column 4 to line 41, column 5)",
+  " (in 'string', line 43, column 4 to column 23)",
+  " (in 'string', line 44, column 4 to column 24)",
+  " (in 'string', line 45, column 4 to column 26)",
+  " (in 'string', line 46, column 4 to column 23)",
+  " (in 'string', line 49, column 7 to column 33)",
+  " (in 'string', line 70, column 12 to column 49)",
+  " (in 'string', line 71, column 12 to column 28)",
+  " (in 'string', line 69, column 22 to line 72, column 10)",
+  " (in 'string', line 69, column 9 to line 72, column 10)",
+  " (in 'string', line 74, column 12 to column 49)",
+  " (in 'string', line 75, column 12 to column 30)",
+  " (in 'string', line 73, column 22 to line 76, column 10)",
+  " (in 'string', line 73, column 9 to line 76, column 10)",
+  " (in 'string', line 68, column 11 to line 77, column 8)",
+  " (in 'string', line 52, column 11 to column 48)",
+  " (in 'string', line 53, column 11 to column 48)",
+  " (in 'string', line 54, column 11 to column 30)",
+  " (in 'string', line 51, column 44 to line 55, column 10)",
+  " (in 'string', line 51, column 9 to line 55, column 10)",
+  " (in 'string', line 57, column 10 to column 47)",
+  " (in 'string', line 58, column 10 to column 28)",
+  " (in 'string', line 56, column 43 to line 59, column 9)",
+  " (in 'string', line 56, column 8 to line 59, column 9)",
+  " (in 'string', line 61, column 11 to column 48)",
+  " (in 'string', line 62, column 11 to column 27)",
+  " (in 'string', line 60, column 44 to line 63, column 10)",
+  " (in 'string', line 60, column 9 to line 63, column 10)",
+  " (in 'string', line 64, column 9 to line 66, column 39)",
+  " (in 'string', line 50, column 49 to line 67, column 8)",
+  " (in 'string', line 50, column 7 to line 77, column 8)",
+  " (in 'string', line 48, column 22 to line 78, column 6)",
+  " (in 'string', line 48, column 7 to line 78, column 6)",
+  " (in 'string', line 47, column 18 to line 79, column 4)",
+  " (in 'string', line 47, column 5 to line 79, column 4)",
   " (in 'string', line 2, column 4 to column 19)",
   " (in 'string', line 3, column 4 to column 21)",
   " (in 'string', line 4, column 11 to column 12)",
@@ -104,15 +105,21 @@ static constexpr std::array<const char*, 85> locations_array__ =
   " (in 'string', line 6, column 4 to column 30)",
   " (in 'string', line 7, column 4 to column 24)",
   " (in 'string', line 8, column 4 to column 23)",
-  " (in 'string', line 11, column 11 to column 12)",
-  " (in 'string', line 12, column 11 to column 14)",
-  " (in 'string', line 13, column 11 to column 14)",
-  " (in 'string', line 14, column 11 to column 14)",
-  " (in 'string', line 15, column 11 to column 17)",
-  " (in 'string', line 16, column 11 to column 16)",
-  " (in 'string', line 19, column 20 to column 23)",
-  " (in 'string', line 20, column 11 to column 14)",
-  " (in 'string', line 21, column 11 to column 14)"};
+  " (in 'string', line 9, column 4 to column 21)",
+  " (in 'string', line 10, column 4 to column 21)",
+  " (in 'string', line 11, column 4 to column 21)",
+  " (in 'string', line 12, column 4 to column 21)",
+  " (in 'string', line 13, column 4 to column 21)",
+  " (in 'string', line 16, column 11 to column 12)",
+  " (in 'string', line 17, column 11 to column 14)",
+  " (in 'string', line 18, column 11 to column 14)",
+  " (in 'string', line 19, column 11 to column 14)",
+  " (in 'string', line 20, column 11 to column 17)",
+  " (in 'string', line 21, column 11 to column 16)",
+  " (in 'string', line 24, column 20 to column 23)",
+  " (in 'string', line 25, column 20 to column 23)",
+  " (in 'string', line 26, column 11 to column 14)",
+  " (in 'string', line 27, column 11 to column 14)"};
 #include <stan_meta_header.hpp>
 class model_BetaIRT_inf final : public model_base_crtp<model_BetaIRT_inf> {
 private:
@@ -123,6 +130,11 @@ private:
   std::vector<int> one_inf;
   int n_zero;
   int n_one;
+  double sT;
+  double sA;
+  double sB;
+  double sP;
+  double sG;
   Eigen::Map<Eigen::Matrix<double,-1,-1>> z{nullptr, 0, 0};
 public:
   ~model_BetaIRT_inf() {}
@@ -145,27 +157,27 @@ public:
     try {
       int pos__ = std::numeric_limits<int>::min();
       pos__ = 1;
-      current_statement__ = 65;
+      current_statement__ = 66;
       context__.validate_dims("data initialization", "N", "int",
         std::vector<size_t>{});
       N = std::numeric_limits<int>::min();
-      current_statement__ = 65;
-      N = context__.vals_i("N")[(1 - 1)];
-      current_statement__ = 65;
-      stan::math::check_greater_or_equal(function__, "N", N, 0);
       current_statement__ = 66;
+      N = context__.vals_i("N")[(1 - 1)];
+      current_statement__ = 66;
+      stan::math::check_greater_or_equal(function__, "N", N, 0);
+      current_statement__ = 67;
       context__.validate_dims("data initialization", "nit", "int",
         std::vector<size_t>{});
       nit = std::numeric_limits<int>::min();
-      current_statement__ = 66;
-      nit = context__.vals_i("nit")[(1 - 1)];
-      current_statement__ = 66;
-      stan::math::check_greater_or_equal(function__, "nit", nit, 0);
       current_statement__ = 67;
-      stan::math::validate_non_negative_index("z", "N", N);
+      nit = context__.vals_i("nit")[(1 - 1)];
+      current_statement__ = 67;
+      stan::math::check_greater_or_equal(function__, "nit", nit, 0);
       current_statement__ = 68;
-      stan::math::validate_non_negative_index("z", "nit", nit);
+      stan::math::validate_non_negative_index("z", "N", N);
       current_statement__ = 69;
+      stan::math::validate_non_negative_index("z", "nit", nit);
+      current_statement__ = 70;
       context__.validate_dims("data initialization", "z", "double",
         std::vector<size_t>{static_cast<size_t>(N), static_cast<size_t>(nit)});
       z_data__ = Eigen::Matrix<double,-1,-1>::Constant(N, nit,
@@ -174,77 +186,119 @@ public:
         nit);
       {
         std::vector<local_scalar_t__> z_flat__;
-        current_statement__ = 69;
+        current_statement__ = 70;
         z_flat__ = context__.vals_r("z");
-        current_statement__ = 69;
+        current_statement__ = 70;
         pos__ = 1;
-        current_statement__ = 69;
+        current_statement__ = 70;
         for (int sym1__ = 1; sym1__ <= nit; ++sym1__) {
-          current_statement__ = 69;
+          current_statement__ = 70;
           for (int sym2__ = 1; sym2__ <= N; ++sym2__) {
-            current_statement__ = 69;
+            current_statement__ = 70;
             stan::model::assign(z, z_flat__[(pos__ - 1)],
               "assigning variable z", stan::model::index_uni(sym2__),
               stan::model::index_uni(sym1__));
-            current_statement__ = 69;
+            current_statement__ = 70;
             pos__ = (pos__ + 1);
           }
         }
       }
-      current_statement__ = 70;
-      stan::math::validate_non_negative_index("zero_inf", "nit", nit);
       current_statement__ = 71;
+      stan::math::validate_non_negative_index("zero_inf", "nit", nit);
+      current_statement__ = 72;
       context__.validate_dims("data initialization", "zero_inf", "int",
         std::vector<size_t>{static_cast<size_t>(nit)});
       zero_inf = std::vector<int>(nit, std::numeric_limits<int>::min());
-      current_statement__ = 71;
-      zero_inf = context__.vals_i("zero_inf");
-      current_statement__ = 71;
-      stan::math::check_greater_or_equal(function__, "zero_inf", zero_inf, 0);
       current_statement__ = 72;
-      stan::math::validate_non_negative_index("one_inf", "nit", nit);
+      zero_inf = context__.vals_i("zero_inf");
+      current_statement__ = 72;
+      stan::math::check_greater_or_equal(function__, "zero_inf", zero_inf, 0);
       current_statement__ = 73;
+      stan::math::validate_non_negative_index("one_inf", "nit", nit);
+      current_statement__ = 74;
       context__.validate_dims("data initialization", "one_inf", "int",
         std::vector<size_t>{static_cast<size_t>(nit)});
       one_inf = std::vector<int>(nit, std::numeric_limits<int>::min());
-      current_statement__ = 73;
-      one_inf = context__.vals_i("one_inf");
-      current_statement__ = 73;
-      stan::math::check_greater_or_equal(function__, "one_inf", one_inf, 0);
       current_statement__ = 74;
+      one_inf = context__.vals_i("one_inf");
+      current_statement__ = 74;
+      stan::math::check_greater_or_equal(function__, "one_inf", one_inf, 0);
+      current_statement__ = 75;
       context__.validate_dims("data initialization", "n_zero", "int",
         std::vector<size_t>{});
       n_zero = std::numeric_limits<int>::min();
-      current_statement__ = 74;
-      n_zero = context__.vals_i("n_zero")[(1 - 1)];
-      current_statement__ = 74;
-      stan::math::check_greater_or_equal(function__, "n_zero", n_zero, 0);
       current_statement__ = 75;
+      n_zero = context__.vals_i("n_zero")[(1 - 1)];
+      current_statement__ = 75;
+      stan::math::check_greater_or_equal(function__, "n_zero", n_zero, 0);
+      current_statement__ = 76;
       context__.validate_dims("data initialization", "n_one", "int",
         std::vector<size_t>{});
       n_one = std::numeric_limits<int>::min();
-      current_statement__ = 75;
-      n_one = context__.vals_i("n_one")[(1 - 1)];
-      current_statement__ = 75;
-      stan::math::check_greater_or_equal(function__, "n_one", n_one, 0);
       current_statement__ = 76;
-      stan::math::validate_non_negative_index("theta", "N", N);
+      n_one = context__.vals_i("n_one")[(1 - 1)];
+      current_statement__ = 76;
+      stan::math::check_greater_or_equal(function__, "n_one", n_one, 0);
       current_statement__ = 77;
-      stan::math::validate_non_negative_index("beta", "nit", nit);
+      context__.validate_dims("data initialization", "sT", "double",
+        std::vector<size_t>{});
+      sT = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 77;
+      sT = context__.vals_r("sT")[(1 - 1)];
+      current_statement__ = 77;
+      stan::math::check_greater_or_equal(function__, "sT", sT, 0);
       current_statement__ = 78;
-      stan::math::validate_non_negative_index("ln_phi", "nit", nit);
+      context__.validate_dims("data initialization", "sA", "double",
+        std::vector<size_t>{});
+      sA = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 78;
+      sA = context__.vals_r("sA")[(1 - 1)];
+      current_statement__ = 78;
+      stan::math::check_greater_or_equal(function__, "sA", sA, 0);
       current_statement__ = 79;
-      stan::math::validate_non_negative_index("ln_alpha", "nit", nit);
+      context__.validate_dims("data initialization", "sB", "double",
+        std::vector<size_t>{});
+      sB = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 79;
+      sB = context__.vals_r("sB")[(1 - 1)];
+      current_statement__ = 79;
+      stan::math::check_greater_or_equal(function__, "sB", sB, 0);
       current_statement__ = 80;
-      stan::math::validate_non_negative_index("gamma0_star", "n_zero", n_zero);
+      context__.validate_dims("data initialization", "sP", "double",
+        std::vector<size_t>{});
+      sP = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 80;
+      sP = context__.vals_r("sP")[(1 - 1)];
+      current_statement__ = 80;
+      stan::math::check_greater_or_equal(function__, "sP", sP, 0);
       current_statement__ = 81;
-      stan::math::validate_non_negative_index("gamma1_star", "n_one", n_one);
+      context__.validate_dims("data initialization", "sG", "double",
+        std::vector<size_t>{});
+      sG = std::numeric_limits<double>::quiet_NaN();
+      current_statement__ = 81;
+      sG = context__.vals_r("sG")[(1 - 1)];
+      current_statement__ = 81;
+      stan::math::check_greater_or_equal(function__, "sG", sG, 0);
       current_statement__ = 82;
-      stan::math::validate_non_negative_index("alpha", "nit", nit);
+      stan::math::validate_non_negative_index("theta", "N", N);
       current_statement__ = 83;
-      stan::math::validate_non_negative_index("gamma0", "nit", nit);
+      stan::math::validate_non_negative_index("beta", "nit", nit);
       current_statement__ = 84;
-      stan::math::validate_non_negative_index("gamma1", "nit", nit);
+      stan::math::validate_non_negative_index("ln_phi", "nit", nit);
+      current_statement__ = 85;
+      stan::math::validate_non_negative_index("ln_alpha", "nit", nit);
+      current_statement__ = 86;
+      stan::math::validate_non_negative_index("gamma0", "n_zero", n_zero);
+      current_statement__ = 87;
+      stan::math::validate_non_negative_index("gamma1", "n_one", n_one);
+      current_statement__ = 88;
+      stan::math::validate_non_negative_index("alpha", "nit", nit);
+      current_statement__ = 89;
+      stan::math::validate_non_negative_index("phi", "nit", nit);
+      current_statement__ = 90;
+      stan::math::validate_non_negative_index("gamma0_star", "nit", nit);
+      current_statement__ = 91;
+      stan::math::validate_non_negative_index("gamma1_star", "nit", nit);
     } catch (const std::exception& e) {
       stan::lang::rethrow_located(e, locations_array__[current_statement__]);
     }
@@ -294,146 +348,154 @@ public:
       current_statement__ = 4;
       ln_alpha = in__.template read<
                    Eigen::Matrix<local_scalar_t__,-1,1>>(nit);
-      Eigen::Matrix<local_scalar_t__,-1,1> gamma0_star =
+      Eigen::Matrix<local_scalar_t__,-1,1> gamma0 =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(n_zero, DUMMY_VAR__);
       current_statement__ = 5;
-      gamma0_star = in__.template read<
-                      Eigen::Matrix<local_scalar_t__,-1,1>>(n_zero);
-      Eigen::Matrix<local_scalar_t__,-1,1> gamma1_star =
+      gamma0 = in__.template read<
+                 Eigen::Matrix<local_scalar_t__,-1,1>>(n_zero);
+      Eigen::Matrix<local_scalar_t__,-1,1> gamma1 =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(n_one, DUMMY_VAR__);
       current_statement__ = 6;
-      gamma1_star = in__.template read<
-                      Eigen::Matrix<local_scalar_t__,-1,1>>(n_one);
+      gamma1 = in__.template read<
+                 Eigen::Matrix<local_scalar_t__,-1,1>>(n_one);
       Eigen::Matrix<local_scalar_t__,-1,1> alpha =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(nit, DUMMY_VAR__);
       current_statement__ = 7;
       stan::model::assign(alpha, stan::math::exp(ln_alpha),
         "assigning variable alpha");
-      Eigen::Matrix<local_scalar_t__,-1,1> gamma0 =
+      Eigen::Matrix<local_scalar_t__,-1,1> phi =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(nit, DUMMY_VAR__);
-      Eigen::Matrix<local_scalar_t__,-1,1> gamma1 =
+      current_statement__ = 8;
+      stan::model::assign(phi, stan::math::exp(ln_phi),
+        "assigning variable phi");
+      Eigen::Matrix<local_scalar_t__,-1,1> gamma0_star =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(nit, DUMMY_VAR__);
-      current_statement__ = 19;
+      Eigen::Matrix<local_scalar_t__,-1,1> gamma1_star =
+        Eigen::Matrix<local_scalar_t__,-1,1>::Constant(nit, DUMMY_VAR__);
+      current_statement__ = 20;
       for (int i = 1; i <= nit; ++i) {
-        current_statement__ = 11;
+        current_statement__ = 12;
         if (stan::math::logical_eq(
               stan::model::rvalue(zero_inf, "zero_inf",
                 stan::model::index_uni(i)), 0)) {
-          current_statement__ = 10;
-          stan::model::assign(gamma0, -10.0, "assigning variable gamma0",
-            stan::model::index_uni(i));
+          current_statement__ = 11;
+          stan::model::assign(gamma0_star, -10.0,
+            "assigning variable gamma0_star", stan::model::index_uni(i));
         }
-        current_statement__ = 13;
+        current_statement__ = 14;
         if (stan::math::logical_neq(
               stan::model::rvalue(zero_inf, "zero_inf",
                 stan::model::index_uni(i)), 0)) {
-          current_statement__ = 12;
-          stan::model::assign(gamma0,
-            stan::model::rvalue(gamma0_star, "gamma0_star",
+          current_statement__ = 13;
+          stan::model::assign(gamma0_star,
+            stan::model::rvalue(gamma0, "gamma0",
               stan::model::index_uni(
                 stan::model::rvalue(zero_inf, "zero_inf",
-                  stan::model::index_uni(i)))), "assigning variable gamma0",
-            stan::model::index_uni(i));
+                  stan::model::index_uni(i)))),
+            "assigning variable gamma0_star", stan::model::index_uni(i));
         }
-        current_statement__ = 15;
+        current_statement__ = 16;
         if (stan::math::logical_eq(
               stan::model::rvalue(one_inf, "one_inf",
                 stan::model::index_uni(i)), 0)) {
-          current_statement__ = 14;
-          stan::model::assign(gamma1, 10.0, "assigning variable gamma1",
-            stan::model::index_uni(i));
+          current_statement__ = 15;
+          stan::model::assign(gamma1_star, 10.0,
+            "assigning variable gamma1_star", stan::model::index_uni(i));
         }
-        current_statement__ = 17;
+        current_statement__ = 18;
         if (stan::math::logical_neq(
               stan::model::rvalue(one_inf, "one_inf",
                 stan::model::index_uni(i)), 0)) {
-          current_statement__ = 16;
-          stan::model::assign(gamma1,
-            stan::model::rvalue(gamma1_star, "gamma1_star",
+          current_statement__ = 17;
+          stan::model::assign(gamma1_star,
+            stan::model::rvalue(gamma1, "gamma1",
               stan::model::index_uni(
                 stan::model::rvalue(one_inf, "one_inf",
-                  stan::model::index_uni(i)))), "assigning variable gamma1",
-            stan::model::index_uni(i));
+                  stan::model::index_uni(i)))),
+            "assigning variable gamma1_star", stan::model::index_uni(i));
         }
       }
       current_statement__ = 7;
       stan::math::check_greater_or_equal(function__, "alpha", alpha, 0);
+      current_statement__ = 8;
+      stan::math::check_greater_or_equal(function__, "phi", phi, 0);
       {
-        current_statement__ = 20;
+        current_statement__ = 21;
         stan::math::validate_non_negative_index("pbl", "nit", nit);
         Eigen::Matrix<local_scalar_t__,-1,1> pbl =
           Eigen::Matrix<local_scalar_t__,-1,1>::Constant(nit, DUMMY_VAR__);
-        current_statement__ = 21;
+        current_statement__ = 22;
         stan::model::assign(pbl, stan::math::add(beta, ln_phi),
           "assigning variable pbl");
-        current_statement__ = 22;
+        current_statement__ = 23;
         stan::math::validate_non_negative_index("mbl", "nit", nit);
         Eigen::Matrix<local_scalar_t__,-1,1> mbl =
           Eigen::Matrix<local_scalar_t__,-1,1>::Constant(nit, DUMMY_VAR__);
-        current_statement__ = 23;
+        current_statement__ = 24;
         stan::model::assign(mbl,
           stan::math::add(stan::math::minus(beta), ln_phi),
           "assigning variable mbl");
-        current_statement__ = 30;
+        current_statement__ = 31;
         for (int i = 1; i <= nit; ++i) {
-          current_statement__ = 25;
+          current_statement__ = 26;
           if (stan::math::logical_neq(
                 stan::model::rvalue(zero_inf, "zero_inf",
                   stan::model::index_uni(i)), 0)) {
-            current_statement__ = 24;
+            current_statement__ = 25;
             lp_accum__.add(stan::math::normal_lpdf<propto__>(
-                             stan::model::rvalue(gamma0_star, "gamma0_star",
+                             stan::model::rvalue(gamma0, "gamma0",
                                stan::model::index_uni(
                                  stan::model::rvalue(zero_inf, "zero_inf",
-                                   stan::model::index_uni(i)))), 0, 10));
+                                   stan::model::index_uni(i)))), 0, sG));
           }
-          current_statement__ = 28;
+          current_statement__ = 29;
           if (stan::math::logical_neq(
                 stan::model::rvalue(one_inf, "one_inf",
                   stan::model::index_uni(i)), 0)) {
-            current_statement__ = 26;
+            current_statement__ = 27;
             lp_accum__.add(stan::math::normal_lpdf<propto__>(
-                             stan::model::rvalue(gamma1_star, "gamma1_star",
+                             stan::model::rvalue(gamma1, "gamma1",
                                stan::model::index_uni(
                                  stan::model::rvalue(one_inf, "one_inf",
-                                   stan::model::index_uni(i)))), 0, 10));
-            current_statement__ = 27;
+                                   stan::model::index_uni(i)))), 0, sG));
+            current_statement__ = 28;
             if (stan::math::logical_lt(
-                  stan::model::rvalue(gamma1_star, "gamma1_star",
+                  stan::model::rvalue(gamma1, "gamma1",
                     stan::model::index_uni(
                       stan::model::rvalue(one_inf, "one_inf",
                         stan::model::index_uni(i)))),
-                  stan::model::rvalue(gamma0, "gamma0",
+                  stan::model::rvalue(gamma0_star, "gamma0_star",
                     stan::model::index_uni(i)))) {
-              current_statement__ = 27;
+              current_statement__ = 28;
               lp_accum__.add(stan::math::negative_infinity());
             } else {
-              current_statement__ = 27;
+              current_statement__ = 28;
               lp_accum__.add(-stan::math::normal_lccdf(
-                                stan::model::rvalue(gamma0, "gamma0",
-                                  stan::model::index_uni(i)), 0, 10));
+                                stan::model::rvalue(gamma0_star,
+                                  "gamma0_star", stan::model::index_uni(i)),
+                                0, sG));
             }
           }
         }
-        current_statement__ = 31;
-        lp_accum__.add(stan::math::normal_lpdf<propto__>(beta, 0, 10));
         current_statement__ = 32;
-        lp_accum__.add(stan::math::normal_lpdf<propto__>(ln_phi, 0, 10));
+        lp_accum__.add(stan::math::normal_lpdf<propto__>(beta, 0, sB));
         current_statement__ = 33;
-        lp_accum__.add(stan::math::normal_lpdf<propto__>(ln_alpha, 0, 10));
+        lp_accum__.add(stan::math::normal_lpdf<propto__>(ln_phi, 0, sP));
         current_statement__ = 34;
-        lp_accum__.add(stan::math::normal_lpdf<propto__>(theta, 0, 1));
-        current_statement__ = 64;
+        lp_accum__.add(stan::math::normal_lpdf<propto__>(ln_alpha, 0, sA));
+        current_statement__ = 35;
+        lp_accum__.add(stan::math::normal_lpdf<propto__>(theta, 0, sT));
+        current_statement__ = 65;
         for (int p = 1; p <= N; ++p) {
-          current_statement__ = 62;
+          current_statement__ = 63;
           for (int i = 1; i <= nit; ++i) {
             local_scalar_t__ at = DUMMY_VAR__;
-            current_statement__ = 35;
+            current_statement__ = 36;
             at = (stan::model::rvalue(alpha, "alpha",
                     stan::model::index_uni(i))
               *
               stan::model::rvalue(theta, "theta", stan::model::index_uni(p)));
-            current_statement__ = 60;
+            current_statement__ = 61;
             if ((stan::math::primitive_value(
                    (stan::math::primitive_value(
                       stan::math::logical_neq(
@@ -449,7 +511,7 @@ public:
                   stan::math::logical_neq(
                     stan::model::rvalue(z, "z", stan::model::index_uni(p),
                       stan::model::index_uni(i)), -999)))) {
-              current_statement__ = 49;
+              current_statement__ = 50;
               if ((stan::math::primitive_value(
                      stan::math::logical_neq(
                        stan::model::rvalue(zero_inf, "zero_inf",
@@ -460,19 +522,19 @@ public:
                       stan::model::rvalue(one_inf, "one_inf",
                         stan::model::index_uni(i)), 0)))) {
                 local_scalar_t__ p1 = DUMMY_VAR__;
-                current_statement__ = 45;
+                current_statement__ = 46;
                 p1 = stan::math::inv_logit(
-                       (stan::model::rvalue(gamma1, "gamma1",
+                       (stan::model::rvalue(gamma1_star, "gamma1_star",
                           stan::model::index_uni(i)) - at));
                 local_scalar_t__ p0 = DUMMY_VAR__;
-                current_statement__ = 46;
-                p0 = stan::math::inv_logit(
-                       (stan::model::rvalue(gamma0, "gamma0",
-                          stan::model::index_uni(i)) - at));
                 current_statement__ = 47;
+                p0 = stan::math::inv_logit(
+                       (stan::model::rvalue(gamma0_star, "gamma0_star",
+                          stan::model::index_uni(i)) - at));
+                current_statement__ = 48;
                 lp_accum__.add(stan::math::log((p1 - p0)));
               }
-              current_statement__ = 53;
+              current_statement__ = 54;
               if ((stan::math::primitive_value(
                      stan::math::logical_neq(
                        stan::model::rvalue(zero_inf, "zero_inf",
@@ -483,14 +545,14 @@ public:
                       stan::model::rvalue(one_inf, "one_inf",
                         stan::model::index_uni(i)), 0)))) {
                 local_scalar_t__ p0 = DUMMY_VAR__;
-                current_statement__ = 50;
-                p0 = stan::math::inv_logit(
-                       (stan::model::rvalue(gamma0, "gamma0",
-                          stan::model::index_uni(i)) - at));
                 current_statement__ = 51;
+                p0 = stan::math::inv_logit(
+                       (stan::model::rvalue(gamma0_star, "gamma0_star",
+                          stan::model::index_uni(i)) - at));
+                current_statement__ = 52;
                 lp_accum__.add(stan::math::log1m(p0));
               }
-              current_statement__ = 57;
+              current_statement__ = 58;
               if ((stan::math::primitive_value(
                      stan::math::logical_eq(
                        stan::model::rvalue(zero_inf, "zero_inf",
@@ -501,14 +563,14 @@ public:
                       stan::model::rvalue(one_inf, "one_inf",
                         stan::model::index_uni(i)), 0)))) {
                 local_scalar_t__ p1 = DUMMY_VAR__;
-                current_statement__ = 54;
-                p1 = stan::math::inv_logit(
-                       (stan::model::rvalue(gamma1, "gamma1",
-                          stan::model::index_uni(i)) - at));
                 current_statement__ = 55;
+                p1 = stan::math::inv_logit(
+                       (stan::model::rvalue(gamma1_star, "gamma1_star",
+                          stan::model::index_uni(i)) - at));
+                current_statement__ = 56;
                 lp_accum__.add(stan::math::log(p1));
               }
-              current_statement__ = 58;
+              current_statement__ = 59;
               lp_accum__.add(stan::math::beta_lpdf<false>(
                                stan::model::rvalue(z, "z",
                                  stan::model::index_uni(p),
@@ -520,28 +582,28 @@ public:
                                  stan::model::rvalue(mbl, "mbl",
                                    stan::model::index_uni(i)))))));
             } else {
-              current_statement__ = 39;
+              current_statement__ = 40;
               if (stan::math::logical_eq(
                     stan::model::rvalue(z, "z", stan::model::index_uni(p),
                       stan::model::index_uni(i)), 0)) {
                 local_scalar_t__ p0 = DUMMY_VAR__;
-                current_statement__ = 36;
-                p0 = stan::math::inv_logit(
-                       (stan::model::rvalue(gamma0, "gamma0",
-                          stan::model::index_uni(i)) - at));
                 current_statement__ = 37;
+                p0 = stan::math::inv_logit(
+                       (stan::model::rvalue(gamma0_star, "gamma0_star",
+                          stan::model::index_uni(i)) - at));
+                current_statement__ = 38;
                 lp_accum__.add(stan::math::log(p0));
               }
-              current_statement__ = 43;
+              current_statement__ = 44;
               if (stan::math::logical_eq(
                     stan::model::rvalue(z, "z", stan::model::index_uni(p),
                       stan::model::index_uni(i)), 1)) {
                 local_scalar_t__ p1 = DUMMY_VAR__;
-                current_statement__ = 40;
-                p1 = stan::math::inv_logit(
-                       (stan::model::rvalue(gamma1, "gamma1",
-                          stan::model::index_uni(i)) - at));
                 current_statement__ = 41;
+                p1 = stan::math::inv_logit(
+                       (stan::model::rvalue(gamma1_star, "gamma1_star",
+                          stan::model::index_uni(i)) - at));
+                current_statement__ = 42;
                 lp_accum__.add(stan::math::log1m(p1));
               }
             }
@@ -606,33 +668,36 @@ public:
       current_statement__ = 4;
       ln_alpha = in__.template read<
                    Eigen::Matrix<local_scalar_t__,-1,1>>(nit);
-      Eigen::Matrix<double,-1,1> gamma0_star =
+      Eigen::Matrix<double,-1,1> gamma0 =
         Eigen::Matrix<double,-1,1>::Constant(n_zero,
           std::numeric_limits<double>::quiet_NaN());
       current_statement__ = 5;
-      gamma0_star = in__.template read<
-                      Eigen::Matrix<local_scalar_t__,-1,1>>(n_zero);
-      Eigen::Matrix<double,-1,1> gamma1_star =
+      gamma0 = in__.template read<
+                 Eigen::Matrix<local_scalar_t__,-1,1>>(n_zero);
+      Eigen::Matrix<double,-1,1> gamma1 =
         Eigen::Matrix<double,-1,1>::Constant(n_one,
           std::numeric_limits<double>::quiet_NaN());
       current_statement__ = 6;
-      gamma1_star = in__.template read<
-                      Eigen::Matrix<local_scalar_t__,-1,1>>(n_one);
+      gamma1 = in__.template read<
+                 Eigen::Matrix<local_scalar_t__,-1,1>>(n_one);
       Eigen::Matrix<double,-1,1> alpha =
         Eigen::Matrix<double,-1,1>::Constant(nit,
           std::numeric_limits<double>::quiet_NaN());
-      Eigen::Matrix<double,-1,1> gamma0 =
+      Eigen::Matrix<double,-1,1> phi =
         Eigen::Matrix<double,-1,1>::Constant(nit,
           std::numeric_limits<double>::quiet_NaN());
-      Eigen::Matrix<double,-1,1> gamma1 =
+      Eigen::Matrix<double,-1,1> gamma0_star =
+        Eigen::Matrix<double,-1,1>::Constant(nit,
+          std::numeric_limits<double>::quiet_NaN());
+      Eigen::Matrix<double,-1,1> gamma1_star =
         Eigen::Matrix<double,-1,1>::Constant(nit,
           std::numeric_limits<double>::quiet_NaN());
       out__.write(theta);
       out__.write(beta);
       out__.write(ln_phi);
       out__.write(ln_alpha);
-      out__.write(gamma0_star);
-      out__.write(gamma1_star);
+      out__.write(gamma0);
+      out__.write(gamma1);
       if (stan::math::logical_negation(
             (stan::math::primitive_value(emit_transformed_parameters__) ||
             stan::math::primitive_value(emit_generated_quantities__)))) {
@@ -641,55 +706,61 @@ public:
       current_statement__ = 7;
       stan::model::assign(alpha, stan::math::exp(ln_alpha),
         "assigning variable alpha");
-      current_statement__ = 19;
+      current_statement__ = 8;
+      stan::model::assign(phi, stan::math::exp(ln_phi),
+        "assigning variable phi");
+      current_statement__ = 20;
       for (int i = 1; i <= nit; ++i) {
-        current_statement__ = 11;
+        current_statement__ = 12;
         if (stan::math::logical_eq(
               stan::model::rvalue(zero_inf, "zero_inf",
                 stan::model::index_uni(i)), 0)) {
-          current_statement__ = 10;
-          stan::model::assign(gamma0, -10.0, "assigning variable gamma0",
-            stan::model::index_uni(i));
+          current_statement__ = 11;
+          stan::model::assign(gamma0_star, -10.0,
+            "assigning variable gamma0_star", stan::model::index_uni(i));
         }
-        current_statement__ = 13;
+        current_statement__ = 14;
         if (stan::math::logical_neq(
               stan::model::rvalue(zero_inf, "zero_inf",
                 stan::model::index_uni(i)), 0)) {
-          current_statement__ = 12;
-          stan::model::assign(gamma0,
-            stan::model::rvalue(gamma0_star, "gamma0_star",
+          current_statement__ = 13;
+          stan::model::assign(gamma0_star,
+            stan::model::rvalue(gamma0, "gamma0",
               stan::model::index_uni(
                 stan::model::rvalue(zero_inf, "zero_inf",
-                  stan::model::index_uni(i)))), "assigning variable gamma0",
-            stan::model::index_uni(i));
+                  stan::model::index_uni(i)))),
+            "assigning variable gamma0_star", stan::model::index_uni(i));
         }
-        current_statement__ = 15;
+        current_statement__ = 16;
         if (stan::math::logical_eq(
               stan::model::rvalue(one_inf, "one_inf",
                 stan::model::index_uni(i)), 0)) {
-          current_statement__ = 14;
-          stan::model::assign(gamma1, 10.0, "assigning variable gamma1",
-            stan::model::index_uni(i));
+          current_statement__ = 15;
+          stan::model::assign(gamma1_star, 10.0,
+            "assigning variable gamma1_star", stan::model::index_uni(i));
         }
-        current_statement__ = 17;
+        current_statement__ = 18;
         if (stan::math::logical_neq(
               stan::model::rvalue(one_inf, "one_inf",
                 stan::model::index_uni(i)), 0)) {
-          current_statement__ = 16;
-          stan::model::assign(gamma1,
-            stan::model::rvalue(gamma1_star, "gamma1_star",
+          current_statement__ = 17;
+          stan::model::assign(gamma1_star,
+            stan::model::rvalue(gamma1, "gamma1",
               stan::model::index_uni(
                 stan::model::rvalue(one_inf, "one_inf",
-                  stan::model::index_uni(i)))), "assigning variable gamma1",
-            stan::model::index_uni(i));
+                  stan::model::index_uni(i)))),
+            "assigning variable gamma1_star", stan::model::index_uni(i));
         }
       }
       current_statement__ = 7;
       stan::math::check_greater_or_equal(function__, "alpha", alpha, 0);
+      current_statement__ = 8;
+      stan::math::check_greater_or_equal(function__, "phi", phi, 0);
       if (emit_transformed_parameters__) {
         out__.write(alpha);
-        out__.write(gamma0);
-        out__.write(gamma1);
+        out__.write(phi);
+        out__.write(gamma0_star);
+        out__.write(gamma1_star);
       }
       if (stan::math::logical_negation(emit_generated_quantities__)) {
         return ;
@@ -742,20 +813,20 @@ public:
         in__.read<Eigen::Matrix<local_scalar_t__,-1,1>>(nit),
         "assigning variable ln_alpha");
       out__.write(ln_alpha);
-      Eigen::Matrix<local_scalar_t__,-1,1> gamma0_star =
+      Eigen::Matrix<local_scalar_t__,-1,1> gamma0 =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(n_zero, DUMMY_VAR__);
       current_statement__ = 5;
-      stan::model::assign(gamma0_star,
+      stan::model::assign(gamma0,
         in__.read<Eigen::Matrix<local_scalar_t__,-1,1>>(n_zero),
-        "assigning variable gamma0_star");
-      out__.write(gamma0_star);
-      Eigen::Matrix<local_scalar_t__,-1,1> gamma1_star =
+        "assigning variable gamma0");
+      out__.write(gamma0);
+      Eigen::Matrix<local_scalar_t__,-1,1> gamma1 =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(n_one, DUMMY_VAR__);
       current_statement__ = 6;
-      stan::model::assign(gamma1_star,
+      stan::model::assign(gamma1,
         in__.read<Eigen::Matrix<local_scalar_t__,-1,1>>(n_one),
-        "assigning variable gamma1_star");
-      out__.write(gamma1_star);
+        "assigning variable gamma1");
+      out__.write(gamma1);
     } catch (const std::exception& e) {
       stan::lang::rethrow_located(e, locations_array__[current_statement__]);
     }
@@ -784,11 +855,11 @@ public:
       context__.validate_dims("parameter initialization", "ln_alpha",
         "double", std::vector<size_t>{static_cast<size_t>(nit)});
       current_statement__ = 5;
-      context__.validate_dims("parameter initialization", "gamma0_star",
-        "double", std::vector<size_t>{static_cast<size_t>(n_zero)});
+      context__.validate_dims("parameter initialization", "gamma0", "double",
+        std::vector<size_t>{static_cast<size_t>(n_zero)});
       current_statement__ = 6;
-      context__.validate_dims("parameter initialization", "gamma1_star",
-        "double", std::vector<size_t>{static_cast<size_t>(n_one)});
+      context__.validate_dims("parameter initialization", "gamma1", "double",
+        std::vector<size_t>{static_cast<size_t>(n_one)});
       int pos__ = std::numeric_limits<int>::min();
       pos__ = 1;
       Eigen::Matrix<local_scalar_t__,-1,1> theta =
@@ -863,42 +934,42 @@ public:
         }
       }
       out__.write(ln_alpha);
-      Eigen::Matrix<local_scalar_t__,-1,1> gamma0_star =
+      Eigen::Matrix<local_scalar_t__,-1,1> gamma0 =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(n_zero, DUMMY_VAR__);
       {
-        std::vector<local_scalar_t__> gamma0_star_flat__;
+        std::vector<local_scalar_t__> gamma0_flat__;
         current_statement__ = 5;
-        gamma0_star_flat__ = context__.vals_r("gamma0_star");
+        gamma0_flat__ = context__.vals_r("gamma0");
         current_statement__ = 5;
         pos__ = 1;
         current_statement__ = 5;
         for (int sym1__ = 1; sym1__ <= n_zero; ++sym1__) {
           current_statement__ = 5;
-          stan::model::assign(gamma0_star, gamma0_star_flat__[(pos__ - 1)],
-            "assigning variable gamma0_star", stan::model::index_uni(sym1__));
+          stan::model::assign(gamma0, gamma0_flat__[(pos__ - 1)],
+            "assigning variable gamma0", stan::model::index_uni(sym1__));
           current_statement__ = 5;
           pos__ = (pos__ + 1);
         }
       }
-      out__.write(gamma0_star);
-      Eigen::Matrix<local_scalar_t__,-1,1> gamma1_star =
+      out__.write(gamma0);
+      Eigen::Matrix<local_scalar_t__,-1,1> gamma1 =
         Eigen::Matrix<local_scalar_t__,-1,1>::Constant(n_one, DUMMY_VAR__);
       {
-        std::vector<local_scalar_t__> gamma1_star_flat__;
+        std::vector<local_scalar_t__> gamma1_flat__;
         current_statement__ = 6;
-        gamma1_star_flat__ = context__.vals_r("gamma1_star");
+        gamma1_flat__ = context__.vals_r("gamma1");
         current_statement__ = 6;
         pos__ = 1;
         current_statement__ = 6;
         for (int sym1__ = 1; sym1__ <= n_one; ++sym1__) {
           current_statement__ = 6;
-          stan::model::assign(gamma1_star, gamma1_star_flat__[(pos__ - 1)],
-            "assigning variable gamma1_star", stan::model::index_uni(sym1__));
+          stan::model::assign(gamma1, gamma1_flat__[(pos__ - 1)],
+            "assigning variable gamma1", stan::model::index_uni(sym1__));
           current_statement__ = 6;
           pos__ = (pos__ + 1);
         }
       }
-      out__.write(gamma1_star);
+      out__.write(gamma1);
     } catch (const std::exception& e) {
       stan::lang::rethrow_located(e, locations_array__[current_statement__]);
     }
@@ -908,9 +979,10 @@ public:
                   emit_transformed_parameters__ = true, const bool
                   emit_generated_quantities__ = true) const {
     names__ = std::vector<std::string>{"theta", "beta", "ln_phi", "ln_alpha",
-                "gamma0_star", "gamma1_star"};
+                "gamma0", "gamma1"};
     if (emit_transformed_parameters__) {
-      std::vector<std::string> temp{"alpha", "gamma0", "gamma1"};
+      std::vector<std::string>
+        temp{"alpha", "phi", "gamma0_star", "gamma1_star"};
       names__.reserve(names__.size() + temp.size());
       names__.insert(names__.end(), temp.begin(), temp.end());
     }
@@ -930,6 +1002,7 @@ public:
     if (emit_transformed_parameters__) {
       std::vector<std::vector<size_t>>
         temp{std::vector<size_t>{static_cast<size_t>(nit)},
+             std::vector<size_t>{static_cast<size_t>(nit)},
              std::vector<size_t>{static_cast<size_t>(nit)},
              std::vector<size_t>{static_cast<size_t>(nit)}};
       dimss__.reserve(dimss__.size() + temp.size());
@@ -958,11 +1031,11 @@ public:
         std::to_string(sym1__));
     }
     for (int sym1__ = 1; sym1__ <= n_zero; ++sym1__) {
-      param_names__.emplace_back(std::string() + "gamma0_star" + '.' +
+      param_names__.emplace_back(std::string() + "gamma0" + '.' +
         std::to_string(sym1__));
     }
     for (int sym1__ = 1; sym1__ <= n_one; ++sym1__) {
-      param_names__.emplace_back(std::string() + "gamma1_star" + '.' +
+      param_names__.emplace_back(std::string() + "gamma1" + '.' +
         std::to_string(sym1__));
     }
     if (emit_transformed_parameters__) {
@@ -971,11 +1044,15 @@ public:
           std::to_string(sym1__));
       }
       for (int sym1__ = 1; sym1__ <= nit; ++sym1__) {
-        param_names__.emplace_back(std::string() + "gamma0" + '.' +
+        param_names__.emplace_back(std::string() + "phi" + '.' +
           std::to_string(sym1__));
       }
       for (int sym1__ = 1; sym1__ <= nit; ++sym1__) {
-        param_names__.emplace_back(std::string() + "gamma1" + '.' +
+        param_names__.emplace_back(std::string() + "gamma0_star" + '.' +
+          std::to_string(sym1__));
+      }
+      for (int sym1__ = 1; sym1__ <= nit; ++sym1__) {
+        param_names__.emplace_back(std::string() + "gamma1_star" + '.' +
           std::to_string(sym1__));
       }
     }
@@ -1002,11 +1079,11 @@ public:
         std::to_string(sym1__));
     }
     for (int sym1__ = 1; sym1__ <= n_zero; ++sym1__) {
-      param_names__.emplace_back(std::string() + "gamma0_star" + '.' +
+      param_names__.emplace_back(std::string() + "gamma0" + '.' +
         std::to_string(sym1__));
     }
     for (int sym1__ = 1; sym1__ <= n_one; ++sym1__) {
-      param_names__.emplace_back(std::string() + "gamma1_star" + '.' +
+      param_names__.emplace_back(std::string() + "gamma1" + '.' +
         std::to_string(sym1__));
     }
     if (emit_transformed_parameters__) {
@@ -1015,21 +1092,25 @@ public:
           std::to_string(sym1__));
       }
       for (int sym1__ = 1; sym1__ <= nit; ++sym1__) {
-        param_names__.emplace_back(std::string() + "gamma0" + '.' +
+        param_names__.emplace_back(std::string() + "phi" + '.' +
           std::to_string(sym1__));
       }
       for (int sym1__ = 1; sym1__ <= nit; ++sym1__) {
-        param_names__.emplace_back(std::string() + "gamma1" + '.' +
+        param_names__.emplace_back(std::string() + "gamma0_star" + '.' +
+          std::to_string(sym1__));
+      }
+      for (int sym1__ = 1; sym1__ <= nit; ++sym1__) {
+        param_names__.emplace_back(std::string() + "gamma1_star" + '.' +
           std::to_string(sym1__));
       }
     }
     if (emit_generated_quantities__) {}
   }
   inline std::string get_constrained_sizedtypes() const {
-    return std::string("[{\"name\":\"theta\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(N) + "},\"block\":\"parameters\"},{\"name\":\"beta\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"ln_phi\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"ln_alpha\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"gamma0_star\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(n_zero) + "},\"block\":\"parameters\"},{\"name\":\"gamma1_star\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(n_one) + "},\"block\":\"parameters\"},{\"name\":\"alpha\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"gamma0\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"gamma1\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"}]");
+    return std::string("[{\"name\":\"theta\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(N) + "},\"block\":\"parameters\"},{\"name\":\"beta\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"ln_phi\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"ln_alpha\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"gamma0\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(n_zero) + "},\"block\":\"parameters\"},{\"name\":\"gamma1\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(n_one) + "},\"block\":\"parameters\"},{\"name\":\"alpha\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"phi\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"gamma0_star\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"gamma1_star\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"}]");
   }
   inline std::string get_unconstrained_sizedtypes() const {
-    return std::string("[{\"name\":\"theta\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(N) + "},\"block\":\"parameters\"},{\"name\":\"beta\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"ln_phi\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"ln_alpha\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"gamma0_star\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(n_zero) + "},\"block\":\"parameters\"},{\"name\":\"gamma1_star\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(n_one) + "},\"block\":\"parameters\"},{\"name\":\"alpha\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"gamma0\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"gamma1\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"}]");
+    return std::string("[{\"name\":\"theta\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(N) + "},\"block\":\"parameters\"},{\"name\":\"beta\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"ln_phi\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"ln_alpha\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"parameters\"},{\"name\":\"gamma0\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(n_zero) + "},\"block\":\"parameters\"},{\"name\":\"gamma1\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(n_one) + "},\"block\":\"parameters\"},{\"name\":\"alpha\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"phi\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"gamma0_star\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"},{\"name\":\"gamma1_star\",\"type\":{\"name\":\"vector\",\"length\":" + std::to_string(nit) + "},\"block\":\"transformed_parameters\"}]");
   }
   // Begin method overload boilerplate
   template <typename RNG> inline void
@@ -1040,8 +1121,8 @@ public:
               pstream = nullptr) const {
     const size_t num_params__ = (((((N + nit) + nit) + nit) + n_zero) +
       n_one);
-    const size_t num_transformed = emit_transformed_parameters * (((nit +
-      nit) + nit));
+    const size_t num_transformed = emit_transformed_parameters * ((((nit +
+      nit) + nit) + nit));
     const size_t num_gen_quantities = emit_generated_quantities * (0);
     const size_t num_to_write = num_params__ + num_transformed +
       num_gen_quantities;
@@ -1059,8 +1140,8 @@ public:
               pstream = nullptr) const {
     const size_t num_params__ = (((((N + nit) + nit) + nit) + n_zero) +
       n_one);
-    const size_t num_transformed = emit_transformed_parameters * (((nit +
-      nit) + nit));
+    const size_t num_transformed = emit_transformed_parameters * ((((nit +
+      nit) + nit) + nit));
     const size_t num_gen_quantities = emit_generated_quantities * (0);
     const size_t num_to_write = num_params__ + num_transformed +
       num_gen_quantities;

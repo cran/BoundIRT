@@ -1,6 +1,6 @@
 #' @export
 
-fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("auto","zero","one","both","none"),iter=2000,warmup=NULL,nchains=1,silent=FALSE,...){
+fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("auto","zero","one","both","none"),iter=2000,warmup=NULL,nchains=1,prior=NULL,silent=FALSE,...){
   model=match.arg(model)
   inflated=match.arg(inflated)
   args=list(...)
@@ -9,11 +9,11 @@ fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("aut
     if(is.null(args$refresh)) refresh=max(iter/10, 1) else refresh=args$refresh
   }
 
-  if(any(z>1) | any(z<0)) stop("Item scores shoud be between 0 and 1")
+  if(any(z>1,na.rm=TRUE) | any(z<0,na.rm=TRUE)) stop("Item scores shoud be between 0 and 1")
 
-  if(inflated=="none") if(any(z==0)|any(z==1)) stop("There are boundary responses in your data, use zero and/or one inflation, or inflated=\"auto\"")
-  if(inflated=="zero") if(any(z==1)) stop("You use zero inflation, but there is one inflation in your data (as well)")
-  if(inflated=="one") if(any(z==0)) stop("You use one inflation, but there is one inflation in your data (as well)")
+  if(inflated=="none") if(any(z==0,na.rm=TRUE)|any(z==1,na.rm=TRUE)) stop("There are boundary responses in your data, use zero and/or one inflation, or inflated=\"auto\"")
+  if(inflated=="zero") if(any(z==1,na.rm=TRUE)) stop("You use zero inflation, but there is one inflation in your data (as well)")
+  if(inflated=="one") if(any(z==0,na.rm=TRUE)) stop("You use one inflation, but there is one inflation in your data (as well)")
 
    N=nrow(z)
    nit=ncol(z)
@@ -40,7 +40,22 @@ fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("aut
      if(max(zero_inf)!=0 & max(one_inf)!=0) inflated="both"
    }
 
-   par_names=c("theta","ln_phi","alpha","beta", "gamma0_star","gamma1_star")
+   if(is.null(prior)){
+     prior=list(sT=1,sA=10,sB=10,sP=10)
+     if(inflated!="none") prior$sG=10
+   }
+   else{
+     if(!is.list(prior)) stop("'prior' should be a list")
+     nn=names(prior)
+     if(!("sT"%in%nn)) prior$sT=1
+     if(!("sA"%in%nn)) prior$sA=10
+     if(!("sB"%in%nn)) prior$sB=10
+     if(!("sP"%in%nn)) prior$sP=10
+     if(inflated!="none" & (!("sG"%in%nn))) prior$sG=10
+    }
+
+
+   par_names=c("theta","phi","alpha","beta", "gamma0","gamma1")
    if(inflated=="none") par_names=par_names[1:4]
    if(inflated=="one") par_names=par_names[c(1:4,6)]
    if(inflated=="zero") par_names=par_names[1:5]
@@ -52,8 +67,8 @@ fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("aut
      ln_phi=stats::rnorm(nit,0,.2),
      beta=stats::rnorm(nit,1,.5),
      theta=stats::rnorm(N,0,1),
-     gamma0_star=-abs(stats::rnorm(max(zero_inf),1,.2)),
-     gamma1_star=(abs(stats::rnorm(max(one_inf),1,.2))))
+     gamma0=-abs(stats::rnorm(max(zero_inf),1,.2)),
+     gamma1=(abs(stats::rnorm(max(one_inf),1,.2))))
 
 
    if(inflated=="none") for(jj in 1:nchains) inits[[jj]]=inits[[jj]][-c(5,6)]
@@ -69,7 +84,8 @@ fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("aut
      paste0(toupper(substr(x, 1, 1)), substr(x, 2, nchar(x)))
    }
 
-
+   if(inflated=="none") input=append(list(N=N,z=z,nit=nit),prior)
+   else input=append(list(N=N,z=z,nit=nit,zero_inf=zero_inf,one_inf=one_inf,n_zero=max(zero_inf),n_one=max(one_inf)),prior)
 
    if(!silent){
      cat("Fitting the",cap_first(model),"Bounded Continuous IRT model")
@@ -84,66 +100,63 @@ fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("aut
    if(model=="samejima"){
      z0=z
      z0[z0!=0 & z0!=1 & z0!=-999]=stats::qlogis(z[z!=0 & z!=1 & z!=-999])
+     input$z=z0
      stanmodels$SamejimaIRT=stanmodels$NormalIRT
      stanmodels$SamejimaIRT_inf=stanmodels$NormalIRT_inf
      if(inflated=="none") fit <- rstan::sampling(stanmodels$SamejimaIRT, iter=iter, warmup=warmup, chains=nchains,
-                                                 data = list(N=N,z=z0,nit=nit),init=inits,pars=par_names,refresh=refresh,...)
+                                                 data = input ,init=inits,pars=par_names,refresh=refresh,...)
      else fit <- rstan::sampling(stanmodels$SamejimaIRT_inf, iter=iter, warmup=warmup, chains=nchains,
-                                 data = list(N=N,z=z0,nit=nit,zero_inf=zero_inf,one_inf=one_inf,
-                                             n_zero=max(zero_inf),n_one=max(one_inf)),init=inits,pars=par_names,refresh=refresh,...)
+                                 data = input ,init=inits,pars=par_names,refresh=refresh,...)
    }
    if(model=="beta"){
      if(inflated=="none") fit <- rstan::sampling(stanmodels$BetaIRT, iter=iter, warmup=warmup, chains=nchains,
-                                                 data = list(N=N,z=z,nit=nit),init=inits,pars=par_names,refresh=refresh,...)
+                                                 data = input,init=inits,pars=par_names,refresh=refresh,...)
      else fit <- rstan::sampling(stanmodels$BetaIRT_inf, iter=iter, warmup=warmup, chains=nchains,
-                                 data = list(N=N,z=z,nit=nit,zero_inf=zero_inf,one_inf=one_inf,
-                                             n_zero=max(zero_inf),n_one=max(one_inf)),init=inits,pars=par_names,refresh=refresh,...)
+                                 data = input,init=inits,pars=par_names,refresh=refresh,...)
    }
    if(model=="simplex"){
     if(inflated=="none") fit <- rstan::sampling(stanmodels$SimplexIRT, iter=iter, warmup=warmup, chains=nchains,
-                                                data = list(N=N,z=z,nit=nit),init=inits,pars=par_names,refresh=refresh,...)
+                                                data = input,init=inits,pars=par_names,refresh=refresh,...)
     else fit <- rstan::sampling(stanmodels$SimplexIRT_inf, iter=iter, warmup=warmup, chains=nchains,
-                                data = list(N=N,z=z,nit=nit,zero_inf=zero_inf,one_inf=one_inf,
-                                            n_zero=max(zero_inf),n_one=max(one_inf)),init=inits,pars=par_names,refresh=refresh,...)
+                                data = input,init=inits,pars=par_names,refresh=refresh,...)
    }
    if(model=="normal"){
      if(inflated=="none") fit <- rstan::sampling(stanmodels$NormalIRT, iter=iter, warmup=warmup, chains=nchains,
-                                                 data = list(N=N,z=z,nit=nit),init=inits,pars=par_names,refresh=refresh,...)
+                                                 data = input,init=inits,pars=par_names,refresh=refresh,...)
      else fit <- rstan::sampling(stanmodels$NormalIRT_inf, iter=iter, warmup=warmup, chains=nchains,
-                                 data = list(N=N,z=z,nit=nit,zero_inf=zero_inf,one_inf=one_inf,
-                                             n_zero=max(zero_inf),n_one=max(one_inf)),init=inits,pars=par_names,refresh=refresh,...)
+                                 data = input,init=inits,pars=par_names,refresh=refresh,...)
     }
 
    theta.est=apply(rstan::extract(fit,"theta")$theta,2,mean)
    beta.est=apply(rstan::extract(fit,"beta")$beta,2,mean)
    alpha.est=apply(rstan::extract(fit,"alpha")$alpha,2,mean)
-   phi.est=apply(exp(rstan::extract(fit,"ln_phi")$ln_phi),2,mean)
+   phi.est=apply(rstan::extract(fit,"phi")$phi,2,mean)
    if(inflated=="zero" |inflated=="both"){
-     gamma0_star.est=apply(rstan::extract(fit,"gamma0_star")$gamma0_star,2,mean)
+     gamma0_c.est=apply(rstan::extract(fit,"gamma0")$gamma0,2,mean)
      gamma0.est=zero_inf+-Inf
-     gamma0.est[zero_inf>0]=gamma0_star.est
+     gamma0.est[zero_inf>0]=gamma0_c.est
    } else gamma0.est=NULL
 
    if(inflated=="one"|inflated=="both"){
-     gamma1_star.est=apply(rstan::extract(fit,"gamma1_star")$gamma1_star,2,mean)
+     gamma1_c.est=apply(rstan::extract(fit,"gamma1")$gamma1,2,mean)
      gamma1.est=one_inf+Inf
-     gamma1.est[one_inf>0]=gamma1_star.est
+     gamma1.est[one_inf>0]=gamma1_c.est
    } else gamma1.est=NULL
 
    theta.sd=apply(rstan::extract(fit,"theta")$theta,2,stats::sd)
    beta.sd=apply(rstan::extract(fit,"beta")$beta,2,stats::sd)
    alpha.sd=apply(rstan::extract(fit,"alpha")$alpha,2,stats::sd)
-   phi.sd=apply(exp(rstan::extract(fit,"ln_phi")$ln_phi),2,stats::sd)
+   phi.sd=apply(rstan::extract(fit,"phi")$phi,2,stats::sd)
    if(inflated=="zero" |inflated=="both"){
-     gamma0_star.sd=apply(rstan::extract(fit,"gamma0_star")$gamma0_star,2,stats::sd)
+     gamma0_c.sd=apply(rstan::extract(fit,"gamma0")$gamma0,2,stats::sd)
      gamma0.sd=zero_inf
-     gamma0.sd[zero_inf>0]=gamma0_star.sd
+     gamma0.sd[zero_inf>0]=gamma0_c.sd
    } else gamma0.sd=NULL
 
    if(inflated=="one" |inflated=="both"){
-     gamma1_star.sd=apply(rstan::extract(fit,"gamma1_star")$gamma1_star,2,stats::sd)
+     gamma1_c.sd=apply(rstan::extract(fit,"gamma1")$gamma1,2,stats::sd)
      gamma1.sd=one_inf
-     gamma1.sd[one_inf>0]=gamma1_star.sd
+     gamma1.sd[one_inf>0]=gamma1_c.sd
    } else gamma1.sd=NULL
 
 
@@ -158,7 +171,7 @@ fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("aut
    theta_out=cbind(theta.est,theta.sd)
    colnames(theta_out)=c("theta_p","sd")
 
-   total_output=list(output=item_out,theta=theta_out,mcmc=fit,z=z,model=model,inflated=inflated)
+   total_output=list(output=item_out,theta=theta_out,mcmc=fit,z=z,model=model,inflated=inflated,prior=prior)
    class(total_output)="BoundIRT"
    return(total_output)
 }

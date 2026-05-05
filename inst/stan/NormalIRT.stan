@@ -2,6 +2,12 @@ data {
   int<lower=0> N;
   int<lower=0> nit;
   matrix[N,nit] z;
+
+  real<lower=0> sT;
+  real<lower=0> sA;
+  real<lower=0> sB;
+  real<lower=0> sP;
+
 }
 parameters {
   vector[N] theta;
@@ -14,10 +20,10 @@ transformed parameters{
   vector<lower=0>[nit] phi = exp(ln_phi);
 }
 model {
-  beta~normal(0,10) ;
-  ln_phi~normal(0,10);
-  ln_alpha~normal(0,10);
-  theta~normal(0,1);
+  beta~normal(0,sB) ;
+  ln_phi~normal(0,sP);
+  ln_alpha~normal(0,sA);
+  theta~normal(0,sT);
 
      for(p in 1:N)
       for(i in 1:nit)

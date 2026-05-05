@@ -12,6 +12,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
 
+RcppExport void psimplex_c(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
 RcppExport SEXP _rcpp_module_boot_stan_fit4BetaIRT_mod();
 RcppExport SEXP _rcpp_module_boot_stan_fit4BetaIRT_inf_mod();
 RcppExport SEXP _rcpp_module_boot_stan_fit4NormalIRT_mod();
@@ -26,6 +27,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_rcpp_module_boot_stan_fit4NormalIRT_inf_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4NormalIRT_inf_mod, 0},
     {"_rcpp_module_boot_stan_fit4SimplexIRT_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4SimplexIRT_mod, 0},
     {"_rcpp_module_boot_stan_fit4SimplexIRT_inf_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4SimplexIRT_inf_mod, 0},
+    {"psimplex_c", (DL_FUNC) &psimplex_c, 10},
     {NULL, NULL, 0}
 };
 

@@ -8,14 +8,14 @@
 }
 
 \usage{
-latregBIRT(formula, X, BoundIRT.object, method=c("posterior","Croon"), nboot=1000)}
+latregBIRT(formula, X, object, method=c("posterior","Croon"), nboot=1000)}
 \arguments{
 
-  \item{formula}{A formula to specify the linear regression of the latent variable on the predictor variables in \code{X}. The formula should use \code{theta} for the latent variable, i.e., \code{theta ~ }.}
+  \item{formula}{A formula to specify the linear regression of the latent variable on the predictor variables in \code{X}. See \bold{Examples}.}
 
     \item{X}{A matrix of predictor variables. The column names of the matrix should at least include the predictor names provided in \code{formula}. All other variables are ignored.}
 
-    \item{BoundIRT.object}{A \code{BoundIRT} object obtained with \code{fitBIRT()}.}
+    \item{object}{A \code{BoundIRT} object obtained with \code{fitBIRT()}.}
     \item{method}{The method to conduct the latent regression. Default is "posterior" which uses the posterior latent variable draws. Other option is "Croon" and "CroonSE" which uses the correction by Croon (2002). See \bold{Details}.}
     \item{nboot}{The number of bootstrap samples for method="Croon". See \bold{Details}.}
 
@@ -26,7 +26,7 @@ latregBIRT(formula, X, BoundIRT.object, method=c("posterior","Croon"), nboot=100
 
   \eqn{\theta=\bold{x\gamma}+\epsilon}
 
-  where \eqn{\bold{x}} is a vector of predictors variables, \eqn{\bold{\gamma}} is a vector of regression parameters, and \eqn{\epsilon} is a vector of residuals. Using the existing draws from the posterior latent variable distribution, \eqn{\tilde{\theta}} in \code{BoundIRT.object}, samples are drawn from the posterior of \eqn{\bold{\gamma}} conditional on \eqn{\tilde{\theta}}. This posterior is normal with it's mean being equal to the least square estimate of \eqn{\bold{\gamma}}, and it's variance equal to \eqn{V\sigma^2} where \eqn{V} is the inverse of \code{cov(X)}, and \eqn{\sigma^2} is the residual variance which is sampled from it's scaled inverse-chi-square posterior distribution. Note that the posterior of the latent variable is misspecified with respect to the predictor variables. The posterior is however unbiased for the number of items approaching infinity. As most applications of (bounded continuous) IRT models typically involve a limited number of items, the posterior covariance matrix of the latent variable and the predictor variables is adjusted for the nonzero variance in the latent variable posterior. The correction is based on the two-step approach by Croon (2002) in which the factor scores from a linear factor model are estimated in step 1 and used in a regression model in step 2. As such, Croon's method is a statistical valid alternative to fitting the factor model and latent regression model simultaneously. Vermunt (2025) discusses how Croon's method can be generalized to models with heterogenous measurement error like IRT models. \code{latregBIRT} implements this idea by correcting the covariance matrix of the latent variable and the predictor variables for each posterior latent variable draw using the formula from Vermunt (2025). Next, a linear regression is fit to each sample as described above.
+  where \eqn{\bold{x}} is a vector of predictors variables, \eqn{\bold{\gamma}} is a vector of regression parameters, and \eqn{\epsilon} is a vector of residuals. Using the existing draws from the posterior latent variable distribution, \eqn{\tilde{\theta}} in \code{BoundIRT.object}, samples are drawn from the posterior of \eqn{\bold{\gamma}} conditional on \eqn{\tilde{\theta}}. This posterior is normal with its mean being equal to the least square estimate of \eqn{\bold{\gamma}}, and its variance equal to \eqn{V\sigma^2} where \eqn{V} is the inverse of \code{cov(X)}, and \eqn{\sigma^2} is the residual variance which is sampled from it's scaled inverse-chi-square posterior distribution. Note that the posterior of the latent variable is misspecified with respect to the predictor variables. The posterior is however unbiased for the number of items approaching infinity. As most applications of (bounded continuous) IRT models typically involve a limited number of items, the posterior covariance matrix of the latent variable and the predictor variables is adjusted for the nonzero variance in the latent variable posterior. The correction is based on the two-step approach by Croon (2002) in which the factor scores from a linear factor model are estimated in step 1 and used in a regression model in step 2. As such, Croon's method is a statistically valid alternative to fitting the factor model and latent regression model simultaneously. Vermunt (2025) discusses how Croon's method can be generalized to models with heterogenous measurement error like IRT models. \code{latregBIRT} implements this idea by correcting the covariance matrix of the latent variable and the predictor variables for each posterior latent variable draw using the formula from Vermunt (2025). Next, a linear regression is fit to each sample as described above.
 
 For method="Croon" the above correction is applied on the EAP latent variable scores. Drawback is that no standard deviation corrections are available. These are therefore bootstrapped using \code{nboot} resamples.
 }
@@ -51,7 +51,9 @@ Vermunt J.K. (2025). Stepwise estimation of latent variable models: An overview 
 
 \code{\link{coef.BoundIRT}} to extract item parameter estimates from a \code{BoundIRT} object.
 
-\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object. Additionally provides the Watanabe–Akaike information criterion (WAIC), the deviance information criterion (DIC) for model fit assessment.
+\code{\link{loglikBIRT}} to calculate the log-likelihood for each person and each posterior sample. Needed to calculate WAIC and LOOIC for a given model.
+
+\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object.
 
 \code{\link{rBIRT}} simulate data according to a (zero/one inflated) bounded IRT model.
 }
@@ -69,7 +71,7 @@ Vermunt J.K. (2025). Stepwise estimation of latent variable models: An overview 
 
  # conduct latent regression
  predictors=cbind(age,ses)
- latregBIRT(theta~age+ses,predictors,out_beta)
+ latregBIRT(~age+ses,predictors,out_beta)
 
 }
 \keyword{models}

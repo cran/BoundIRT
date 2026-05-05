@@ -32,7 +32,7 @@ rBIRT=function(N,nit,alpha,beta,phi,theta,gamma0=NULL,gamma1=NULL,model=c("beta"
     for (p in 1:N)
       for (i in 1:nit){{
         C=sample(0:2,1,prob=c(stats::plogis(gamma1[i]-alpha[i]*theta[p])-stats::plogis(gamma0[i]-alpha[i]*theta[p]),stats::plogis(gamma0[i]-alpha[i]*theta[p]),1-stats::plogis(gamma1[i]-alpha[i]*theta[p])))
-        if(C==0) z[p,i]=rmutil::rsimplex(1,m=1/(1+exp(-(beta[i]+alpha[i]*theta[p]))),s=phi[i])
+        if(C==0) z[p,i]=rsimpl(1,m=1/(1+exp(-(beta[i]+alpha[i]*theta[p]))),s=phi[i])
         else z[p,i]=C-1
       }}
   }

@@ -10,7 +10,7 @@ inflated=object$inflated
 tau.samples=rstan::extract(fit,"theta")$theta
 ti.samples=rstan::extract(fit,"beta")$beta
 ln_phi.samples=log(rstan::extract(fit,"alpha")$alpha)
-ln_sigma2.samples=rstan::extract(fit,"ln_phi")$ln_phi
+ln_sigma2.samples=log(rstan::extract(fit,"phi")$phi)
 
 tau.est=apply(tau.samples,2,mean)
 ti.est=apply(ti.samples,2,mean)
@@ -57,9 +57,9 @@ dsimplex=function (y, m, s2){  #from rmutil by Swihart & Lindsey (2022) but with
 
 
 log.l2=c()
-if(!silent) cat("Stage 1/3:\n")
+if(!silent) cat("Stage 1/2:\n")
 for(i in 1:n2){
-  if(!silent) cat("processing sample",i,"\r")
+  if(!silent) cat("processing proposal sample",i,"\r")
   tau.tmp2=propos.samples[i,tau.ind]
   ti.tmp2=propos.samples[i,ti.ind]
   ln_phi.tmp2=propos.samples[i,ln_phi.ind]
@@ -87,9 +87,9 @@ for(i in 1:n2){
 
 log.l1=mll1=c()
 llb=matrix(,N,n1)
-if(!silent) cat("\nStage 2/3:\n")
+if(!silent) cat("\nStage 2/2:\n")
 for(i in 1:n1){
-  if(!silent) cat("processing sample",i,"\r")
+  if(!silent) cat("processing posterior sample",i,"\r")
   tau.tmp1=post.batch2[i,tau.ind]
   ti.tmp1=post.batch2[i,ti.ind]
   ln_phi.tmp1=post.batch2[i,ln_phi.ind]
@@ -127,47 +127,50 @@ while(abs(log(rev(r1)[1])-log(r0))>tol & it<niter){
 }
 if(it==niter) stop("Iterative scheme did not converge, increase niter or tol")
 
-###########
-#DEVIANCE #
-###########
-if(!silent) cat("\nStage 3/3 (DIC and WAIC):\n")
-
-lla=matrix(,N,n1)
-for(i in 1:n1){
-  if(!silent) cat("processing sample: ",i,"\r")
-  tau.tmp1=post.batch1[i,tau.ind]
-  ti.tmp1=post.batch1[i,ti.ind]
-  ln_phi.tmp1=post.batch1[i,ln_phi.ind]
-  ln_sigma2.tmp1=post.batch1[i,ln_sigma2.ind]
-
-  ou5=ou1=ou2=ou3=ou4=c()
-  for(p in 1:N){
-    if(model=="beta") ou1[p]=sum(stats::dbeta(z[p,],exp(.5*(exp(ln_phi.tmp1)*tau.tmp1[p]+ti.tmp1+ln_sigma2.tmp1)),exp(.5*(-exp(ln_phi.tmp1)*tau.tmp1[p]-ti.tmp1+ln_sigma2.tmp1)),log=T))
-    if(model=="simplex"){
-      tmp=log(dsimplex(z[p,],m=1/(1+exp(-(ti.tmp1+exp(ln_phi.tmp1)*tau.tmp1[p]))),s=exp(ln_sigma2.tmp1)))
-      ou1[p]=sum(log(dsimplex(z[p,],m=1/(1+exp(-(ti.tmp1+exp(ln_phi.tmp1)*tau.tmp1[p]))),s=exp(ln_sigma2.tmp1))))
-    }
-    if(model=="samejima") ou1[p]=sum(-log(z[p,])-log(1-z[p,])+stats::dnorm(stats::qlogis(z[p,]),ti.tmp1+exp(ln_phi.tmp1)*tau.tmp1[p],exp(.5*ln_sigma2.tmp1),log=T))
-    if(model=="normal") ou1[p]=sum(stats::dnorm(z[p,],ti.tmp1+exp(ln_phi.tmp1)*tau.tmp1[p],exp(.5*ln_sigma2.tmp1),log=T))
-
-    lla[p,i]= ou1[p]
-  }
-}
-dev.mean=c()
-for(p in 1:N){
-  if(model=="beta") dev.mean[p]=sum(stats::dbeta(z[p,],exp(.5*(exp(ln_phi.est)*tau.est[p]+ti.est+ln_sigma2.est)),exp(.5*(-exp(ln_phi.est)*tau.est[p]-ti.est+ln_sigma2.est)),log=T))
-  if(model=="simplex"){
-    tmp=log(dsimplex(z[p,],m=1/(1+exp(-(ti.est+exp(ln_phi.est)*tau.est[p]))),s=exp(ln_sigma2.est)))
-    dev.mean[p]=sum(tmp[is.finite(tmp)])
-  }
-  if(model=="samejima") dev.mean[p]=sum(-log(z[p,])-log(1-z[p,])+stats::dnorm(stats::qlogis(z[p,]),ti.est+exp(ln_phi.est)*tau.est[p],exp(.5*ln_sigma2.est),log=T))
-  if(model=="normal") dev.mean[p]=sum(stats::dnorm(z[p,],ti.est+exp(ln_phi.est)*tau.est[p],exp(.5*ln_sigma2.est),log=T))
-}
-
-if(!silent) cat("\n")
-ll=cbind(lla,llb)
-DIC=2*mean(-2*apply(ll,2,sum))-sum(-2*dev.mean)
-WAIC = -2*sum(log(apply(exp(ll),1,mean))) + 2 * sum(apply(ll,1,stats::var))
-return(list(r1=rev(r1)[1],l_star=l_star1,DIC=DIC,WAIC=WAIC))
+# This code can be used to calculate the conditional DIC and WAIC. However, it is generally not recommended to use these for latent variable
+# models like those in boundIRT. See ?loglikBIRT for alternatives (marginal WAIC and LOOIC)
+#
+# ###########
+# #DEVIANCE #
+# ###########
+# if(!silent) cat("\nStage 3/3 (DIC and WAIC):\n")
+#
+# lla=matrix(,N,n1)
+# for(i in 1:n1){
+#   if(!silent) cat("processing sample: ",i,"\r")
+#   tau.tmp1=post.batch1[i,tau.ind]
+#   ti.tmp1=post.batch1[i,ti.ind]
+#   ln_phi.tmp1=post.batch1[i,ln_phi.ind]
+#   ln_sigma2.tmp1=post.batch1[i,ln_sigma2.ind]
+#
+#   ou5=ou1=ou2=ou3=ou4=c()
+#   for(p in 1:N){
+#     if(model=="beta") ou1[p]=sum(stats::dbeta(z[p,],exp(.5*(exp(ln_phi.tmp1)*tau.tmp1[p]+ti.tmp1+ln_sigma2.tmp1)),exp(.5*(-exp(ln_phi.tmp1)*tau.tmp1[p]-ti.tmp1+ln_sigma2.tmp1)),log=T))
+#     if(model=="simplex"){
+#       tmp=log(dsimplex(z[p,],m=1/(1+exp(-(ti.tmp1+exp(ln_phi.tmp1)*tau.tmp1[p]))),s=exp(ln_sigma2.tmp1)))
+#       ou1[p]=sum(log(dsimplex(z[p,],m=1/(1+exp(-(ti.tmp1+exp(ln_phi.tmp1)*tau.tmp1[p]))),s=exp(ln_sigma2.tmp1))))
+#     }
+#     if(model=="samejima") ou1[p]=sum(-log(z[p,])-log(1-z[p,])+stats::dnorm(stats::qlogis(z[p,]),ti.tmp1+exp(ln_phi.tmp1)*tau.tmp1[p],exp(.5*ln_sigma2.tmp1),log=T))
+#     if(model=="normal") ou1[p]=sum(stats::dnorm(z[p,],ti.tmp1+exp(ln_phi.tmp1)*tau.tmp1[p],exp(.5*ln_sigma2.tmp1),log=T))
+#
+#     lla[p,i]= ou1[p]
+#   }
+# }
+# dev.mean=c()
+# for(p in 1:N){
+#   if(model=="beta") dev.mean[p]=sum(stats::dbeta(z[p,],exp(.5*(exp(ln_phi.est)*tau.est[p]+ti.est+ln_sigma2.est)),exp(.5*(-exp(ln_phi.est)*tau.est[p]-ti.est+ln_sigma2.est)),log=T))
+#   if(model=="simplex"){
+#     tmp=log(dsimplex(z[p,],m=1/(1+exp(-(ti.est+exp(ln_phi.est)*tau.est[p]))),s=exp(ln_sigma2.est)))
+#     dev.mean[p]=sum(tmp[is.finite(tmp)])
+#   }
+#   if(model=="samejima") dev.mean[p]=sum(-log(z[p,])-log(1-z[p,])+stats::dnorm(stats::qlogis(z[p,]),ti.est+exp(ln_phi.est)*tau.est[p],exp(.5*ln_sigma2.est),log=T))
+#   if(model=="normal") dev.mean[p]=sum(stats::dnorm(z[p,],ti.est+exp(ln_phi.est)*tau.est[p],exp(.5*ln_sigma2.est),log=T))
+# }
+#
+ if(!silent) cat("\n")
+# ll=cbind(lla,llb)
+# DIC=2*mean(-2*apply(ll,2,sum))-sum(-2*dev.mean)
+# WAIC = -2*sum(log(apply(exp(ll),1,mean))) + 2 * sum(apply(ll,1,stats::var))
+return(list(r1=rev(r1)[1],l_star=l_star1))
 }
 

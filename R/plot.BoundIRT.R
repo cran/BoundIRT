@@ -1,6 +1,6 @@
 #' @export
 #' @method plot BoundIRT
-plot.BoundIRT=function(x,what=c("icc","iic","tic","density"),items=NULL,seperate=FALSE,range=c(-3,3),by=.001,ymax=NULL,xlab=NULL,ylab=NULL,main=NULL,col=NULL,lwd_prob=2, ...){
+plot.BoundIRT=function(x,what=c("icc","iic","tic","density"),items=NULL,separate=FALSE,range=c(-3,3),by=.001,ymax=NULL,xlab=NULL,ylab=NULL,main=NULL,col=NULL,lwd_prob=2, ...){
   object=x
   what=match.arg(what)
   par=object$output
@@ -18,8 +18,8 @@ plot.BoundIRT=function(x,what=c("icc","iic","tic","density"),items=NULL,seperate
   theta=seq(range[1],range[2],by=by)
   if(is.null(items)) items=1:nit
   if(!is.null(items)){
-    if(items>nit) stop("invalid items argument")
-    if(items<0) stop("invalid items argument")
+    if(length(items)>nit) stop("invalid items argument")
+    if(any(items<=0)) stop("invalid items argument")
   }
   out=matrix(,length(theta),length(items))
 
@@ -66,9 +66,9 @@ plot.BoundIRT=function(x,what=c("icc","iic","tic","density"),items=NULL,seperate
   if(is.null(ymax)) ymax=apply(out0,2,max)
   if(length(ymax)==1 & length(items!=1)) ymax=rep(ymax,length(items))
 
-  if(!seperate) graphics::matplot(x0,out0,type="l",lty=1,lwd=2,xlab=xlab,ylab=ylab,main=main,col=col,ylim=c(0,max(ymax)),...)
+  if(!separate) graphics::matplot(x0,out0,type="l",lty=1,lwd=2,xlab=xlab,ylab=ylab,main=main,col=col,ylim=c(0,max(ymax)),...)
   for(i in 1:length(items)){
-    if(seperate) plot(x0,out0[,i],type="l",lty=1,lwd=2,xlab=xlab,ylab=ylab,main=main,col=col[i],ylim=c(0,ymax[i]),...)
+    if(separate) plot(x0,out0[,i],type="l",lty=1,lwd=2,xlab=xlab,ylab=ylab,main=main,col=col[i],ylim=c(0,ymax[i]),...)
 
     if(what=="density"){
         if(is.finite(gamma0[items[i]])) {

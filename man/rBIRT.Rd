@@ -2,7 +2,7 @@
 \alias{rBIRT}
 
 \title{
-  Simulate data according various IRT models for bounded continuous items to data}
+  Simulate data according to various IRT models for bounded continuous items}
 \description{
   This function simulates data according to various IRT models for bounded continuous items.
 Available models include the Beta IRT model by Noel and Dauvier (2007), the continuous response
@@ -65,9 +65,8 @@ Noel, Y., & Dauvier, B. (2007). A beta item response model for continuous bounde
 responses. \emph{Applied Psychological Measurement}, \bold{31}(1), 47-73.
 \doi{10.1177/0146621605287691}
 
-Samejima, F. (1969). \emph{Psychometric monograph: Vol. 17. Estimation of ability using a
-response pattern of graded scores}. The Psychometric Society.
-\doi{10.1007/BF03372160}
+Samejima, F. (1973). Homogeneous case of the continuous response model. \emph{Psychometrika},
+\bold{38}(2), 203-219.\doi{10.1007/BF02291114}
 
 Stan Development Team (2025). RStan: the R interface to Stan. R package version 2.32.7.
 \url{https://mc-stan.org/}
@@ -83,7 +82,11 @@ Stan Development Team (2025). RStan: the R interface to Stan. R package version 
 
 \code{\link{coef.BoundIRT}} to extract item parameter estimates from a \code{BoundIRT} object.
 
-\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object. Additionally provides the Watanabe–Akaike information criterion (WAIC), the deviance information criterion (DIC) for model fit assessment.
+\code{\link{loglikBIRT}} to calculate the log-likelihood for each person and each posterior sample. Needed to calculate WAIC and LOOIC for a given model.
+
+\code{\link{repBIRT}} to simulate replicated datasets using (a subset of) the posterior parameter samples. For posterior predictive model checking.
+
+\code{\link{bridgeBIRT}} to use bridge sampling to calculate the marginal loglikelihood for a model in a \code{BoundIRT} object.
 
 \code{\link{latregBIRT}} to conduct a latent regression of the person parameters on some observed predictor variables.
 
