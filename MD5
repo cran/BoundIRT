@@ -1,4 +1,4 @@
-ace0816b7f08c1fd1c4a7fb36d766186 *DESCRIPTION
+9fed49cdc24288f3e5a16910e1f694e4 *DESCRIPTION
 2538f905ea1472e455d8aa22b93e5dba *NAMESPACE
 ffc384a0d234ecc1545fe4e87d793d8e *R/BoundIRT-package.R
 772167eca4546fc132ab0d80fdc06cd2 *R/SB_mean.R
@@ -11,7 +11,7 @@ b6e2ae7f14a2021caf4ee10c636251ea *R/coef.BoundIRT.R
 539e7b6ec78ed4c29775dc7bc6d6f104 *R/fitBIRT.R
 4644abba3cecd5939f2d6a13d03204ba *R/iccBIRT.R
 9856ee70edf06e97a4eaccfda5af351f *R/iicBIRT.R
-8d87e3a39d3d62fc333e7e296014a3f6 *R/latregBIRT.R
+0daf0315f555ccd7ca38c257874699f0 *R/latregBIRT.R
 20a3364588bb0c19132e5a642a43e6f6 *R/loglikBIRT.R
 96facaa4c0a30724994788544869820d *R/plot.BoundIRT.R
 66a1ebfa5f33ba2accdb074205c7ecb4 *R/print.BoundIRT.R
@@ -25,8 +25,8 @@ e27cc8ad8eb53a66cd90e5328855abdb *R/rBIRT.R
 9d40159f50a5fc9949cbfe95a2884126 *build/partial.rdb
 7e297a31e37e77c201a2bacff2f979eb *configure
 5fdedca26c8830d7bb06aa1c4a634204 *configure.win
+534f3c4cfda2c5ffff24b2c1f05c7ae7 *data/ACL.rda
 aba8dec1a1a7ff9727d2a70bb955fd37 *data/Abasement.rda
-6bbfe8d657e1546adde82e8be49504d0 *data/female.rda
 758bffcc6be99a2ce9a10075710d894f *data/out_beta.rda
 855c064dbf8deaff96c8dc8a87169109 *inst/include/stan_meta_header.hpp
 880338394832edcf1249b03527c275e6 *inst/stan/BetaIRT.stan
@@ -36,14 +36,13 @@ a644db1d56c4a2941b24d84cde1a030c *inst/stan/BetaIRT_inf.stan
 9824373427e76c00992c971b3faf6565 *inst/stan/SimplexIRT.stan
 bb4c705310faa2c1f6be4a72e18abd1a *inst/stan/SimplexIRT_inf.stan
 ba5b0100f70c09935d25368c05a77e97 *inst/stan/include/license.stan
-429e0ff73bb7e8eda81e03c9e8b0f4a0 *man/Abasement.Rd
+69e24ad0cf97c027f5b467484fd4753f *man/ACL.Rd
 923f81185b26c0cb9d5003ac8cd474ed *man/BoundIRT-package.Rd
 0d7b6195ad81e5e3d0c9a38a9976a09c *man/bridgeBIRT.Rd
 a2151f5e7cc75f981a70c90f54f837c1 *man/coef.BoundIRT.Rd
 0157181b482ac798a4718d543c9a2835 *man/fitBIRT.Rd
-7c0edb6e76407adda8691755b6fe1ef6 *man/latregBIRT.Rd
+aaf2a7904f435326ee0bcef3e4063632 *man/latregBIRT.Rd
 67658723c3ce41e2d6e643862f09c8ff *man/loglikBIRT.Rd
-f21f2733abbeed4daf1698078d44c398 *man/out_beta.Rd
 ae059560b50147f7821784e0849ba402 *man/plot.BoundIRT.Rd
 4b5fa7d50400aed6bf4ac857b6247bf8 *man/rBIRT.Rd
 612cafb2df7d2a1425f7cc7b631361b7 *man/repBIRT.Rd

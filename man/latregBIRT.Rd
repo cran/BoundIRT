@@ -2,37 +2,41 @@
 \alias{latregBIRT}
 
 \title{
-  Latent regression of the latent variable from a bounded IRT model on observed predictor variables}
+  Multivariate latent regression with one or more BoundIRT latent variables and observed covariates}
 \description{
-  This function takes a fitted \code{BoundIRT} object and subjects the posterior latent variable distribution to a linear regression model.
+  This function conducts a factor score regression using latent and observed variables (if any). The latent variables need to be esimated with \code{BoundIRT} but they can differ in their measurement model, as long as they are estimated on subscales administered to the same sample of subjects.
 }
 
 \usage{
-latregBIRT(formula, X, object, method=c("posterior","Croon"), nboot=1000)}
+latregBIRT(formula,
+           observed,
+           latent,
+           method=c("bayes", "freq"),
+           nboot=1000,
+           prob=c(.025,.25,.50,.75,.975))}
 \arguments{
 
   \item{formula}{A formula to specify the linear regression of the latent variable on the predictor variables in \code{X}. See \bold{Examples}.}
 
-    \item{X}{A matrix of predictor variables. The column names of the matrix should at least include the predictor names provided in \code{formula}. All other variables are ignored.}
+    \item{observed}{A matrix of predictor variables. The column names of the matrix should at least include the predictor names provided in \code{formula}. All other variables are ignored.}
 
-    \item{object}{A \code{BoundIRT} object obtained with \code{fitBIRT()}.}
-    \item{method}{The method to conduct the latent regression. Default is "posterior" which uses the posterior latent variable draws. Other option is "Croon" and "CroonSE" which uses the correction by Croon (2002). See \bold{Details}.}
-    \item{nboot}{The number of bootstrap samples for method="Croon". See \bold{Details}.}
+    \item{latent}{A list of \code{BoundIRT} objects of which the element names correspond to the latent variables in \code{formula}. The objects need to be estimated on the same sample of subjects using the same number of MCMC samples.}
+    \item{method}{A character string indicating the method to use for parameter estimation. Default uses a Bayesian bootstrap to approximate the posterior regression parameter distribution. Alternative is a frequentist approach which also gives the analytical estimates (which are idential to the Bayesian ones due to the uniform priors used) and a frequentist bootstrap to produce standard errors.}
+    \item{nboot}{The number of bootstrap samples to obtain the standard errors. See \bold{Details}.}
+    \item{prob}{A numeric vector of strictly increasing probabilities to compute posterior quantiles of the regression slopes.}
 
   }
 
 \details{
-  By default (\code{method="posterior"}), \code{latregBIRT} fits a linear regression model to the posterior latent variable distribution from a bounded continuous IRT model:
+  \code{latregBIRT} fits a multivariate regression model to the posterior latent variable means from one or more bounded continuous IRT models:
 
-  \eqn{\theta=\bold{x\gamma}+\epsilon}
+  \eqn{\bold{y}=\bold{Bx}+\epsilon}
 
-  where \eqn{\bold{x}} is a vector of predictors variables, \eqn{\bold{\gamma}} is a vector of regression parameters, and \eqn{\epsilon} is a vector of residuals. Using the existing draws from the posterior latent variable distribution, \eqn{\tilde{\theta}} in \code{BoundIRT.object}, samples are drawn from the posterior of \eqn{\bold{\gamma}} conditional on \eqn{\tilde{\theta}}. This posterior is normal with its mean being equal to the least square estimate of \eqn{\bold{\gamma}}, and its variance equal to \eqn{V\sigma^2} where \eqn{V} is the inverse of \code{cov(X)}, and \eqn{\sigma^2} is the residual variance which is sampled from it's scaled inverse-chi-square posterior distribution. Note that the posterior of the latent variable is misspecified with respect to the predictor variables. The posterior is however unbiased for the number of items approaching infinity. As most applications of (bounded continuous) IRT models typically involve a limited number of items, the posterior covariance matrix of the latent variable and the predictor variables is adjusted for the nonzero variance in the latent variable posterior. The correction is based on the two-step approach by Croon (2002) in which the factor scores from a linear factor model are estimated in step 1 and used in a regression model in step 2. As such, Croon's method is a statistically valid alternative to fitting the factor model and latent regression model simultaneously. Vermunt (2025) discusses how Croon's method can be generalized to models with heterogenous measurement error like IRT models. \code{latregBIRT} implements this idea by correcting the covariance matrix of the latent variable and the predictor variables for each posterior latent variable draw using the formula from Vermunt (2025). Next, a linear regression is fit to each sample as described above.
-
-For method="Croon" the above correction is applied on the EAP latent variable scores. Drawback is that no standard deviation corrections are available. These are therefore bootstrapped using \code{nboot} resamples.
+  where \eqn{\bold{y}} and \eqn{\bold{x}} are vectors of respectively outcome and predictor variables, \eqn{\bold{B}} is a matrix of regression parameters, and \eqn{\epsilon} is a vector of residuals. Both \eqn{\bold{y}} and \eqn{\bold{x}} may contain one or more latent variables estimated on subsets of the item level data using function \code{fitBIRT}. The resulting \code{BoundIRT}-objects need to be collected in a list and provided to \code{latregBIRT} using argument \code{latent}. Using the posterior latent variable means and standard deviations, the regression model above is fit correcting for the posterior uncertainty in the latent variables. That is, as the latent variable posteriors are misspecified with respect to the predictor variables, they are only unbiased if the number of items approaches infinity. As applications of (bounded continuous) IRT models involve a finite number of items, the posterior covariance matrix of the latent variables and the predictor variables is adjusted for the nonzero variance in the latent variable posteriors. The correction is based on the two-step approach by Croon (2002) in which the factor scores from a linear factor model are estimated in step 1 and used in a regression model in step 2. As such, Croon's method is a statistically valid alternative to fitting the factor model and latent regression model simultaneously. Vermunt (2025) discusses how Croon's method can be generalized to models with heterogenous measurement error like IRT models. \code{latregBIRT} implements this idea by correcting the covariance matrix of the latent and observed variables using the formula from Vermunt (2025) and estimating the posterior distribution using Bayesian bootstrapping (or the sampling distribution in the case of \code{method="freq"}.
 }
 \value{
-  \item{output}{A matrix containing the postrior means and standard deviations of the regression slopes for each predictor (if method="posterior") or the regression slope estimates with boostrapped standard errors (if method="Croon").}
-  \item{samples}{A matrix containing the samples from the postrior distribution of the regression parameter (if method="posterior") or the regression parameter estimates on the bootstrapped samples (if method="Croon").}
+  \item{output}{A matrix containing the posterior regression slope means, standard deviations, and percentiles as specified in \code{prob}. For \code{method=freq}, point estimates and standard errors are provided.}
+  \item{samples}{A matrix containing the bootstrap samples.}
 }
 \references{
 
@@ -59,6 +63,10 @@ Vermunt J.K. (2025). Stepwise estimation of latent variable models: An overview 
 }
 \examples{
 
+ ######################################
+ # EXAMPLE 1: Multiple regression     #
+ ######################################
+
  # open pre-estimated Beta IRT model on Abasement data (see ?Abasement)
   data(out_beta)
 
@@ -71,8 +79,41 @@ Vermunt J.K. (2025). Stepwise estimation of latent variable models: An overview 
 
  # conduct latent regression
  predictors=cbind(age,ses)
- latregBIRT(~age+ses,predictors,out_beta)
+ latregBIRT(Abasement~age+ses,predictors,list(Abasement=out_beta))
 
+
+ ######################################
+ # EXAMPLE 2: Multivariate regression #
+ ######################################
+ \donttest{
+   # the following shows a more sophisticated latent regression model
+   data(ACL)                               # see ?ACL for details about the data
+   female = ACL[,1]
+   Comm_items = ACL[,ACL_index[,3]==1]     # ACL factor: Communality
+   Achiev_items = ACL[,ACL_index[,3]==2]   # ACL factor: Achievement
+   Dom_items = ACL[,ACL_index[,3]==3]      # ACL factor: Dominance
+
+   # fit measurement models to each of the subscales
+   # (note, you can use different models for the different latent variables)
+   # please also note that for illustrative purposes, only 20 mcmc samples are drawn.
+   # in practice use (many) more
+
+   set.seed(1234)
+   Comm_res = fitBIRT(Comm_items, "beta",iter=20)
+   Achiev_res = fitBIRT(Achiev_items, "samejima",iter=20)
+   Dom_res = fitBIRT(Dom_items, "simplex",iter=20)
+
+   observed=cbind(female)
+   latent=list(Communality = Comm_res,
+                Achievement = Achiev_res,
+                Dominance = Dom_res)
+
+   #conduct latent regression
+   latreg_res = latregBIRT(Communality + Achievement ~ Dominance + female,
+                           observed, latent)
+   print(latreg_res)
+   # cbind(Communality,Achievement) will also work
+  }
 }
 \keyword{models}
 \keyword{multivariate}

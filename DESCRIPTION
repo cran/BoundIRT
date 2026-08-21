@@ -1,6 +1,6 @@
 Package: BoundIRT
 Title: Fit Bounded Continuous Item Response Theory Models to Data
-Version: 0.5.0
+Version: 0.6.0
 Authors@R: 
     person("Dylan", "Molenaar", , "d.molenaar@uva.nl", role = c("aut", "cre"))
 Description: Bounded continuous data are encountered in many areas of test application. 
@@ -32,8 +32,8 @@ LazyDataCompression: xz
 Suggests: bayesplot, loo, testthat (>= 3.0.0)
 Config/testthat/edition: 3
 NeedsCompilation: yes
-Packaged: 2026-05-05 13:20:47 UTC; dmolena1
+Packaged: 2026-08-20 13:43:35 UTC; dmolena1
 Author: Dylan Molenaar [aut, cre]
 Maintainer: Dylan Molenaar <d.molenaar@uva.nl>
 Repository: CRAN
-Date/Publication: 2026-05-05 14:21:00 UTC
+Date/Publication: 2026-08-21 05:47:08 UTC
