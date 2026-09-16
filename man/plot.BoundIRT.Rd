@@ -48,10 +48,13 @@
   }
 
 \details{
-  Plotting the model implied densities is relatively slow due to the numerical integration involved in marginalizing over the latent variable. In the presence of zero and/or one inflation, model implied densities inclulde the probability of zero and/or one scores by a vertical line. As this vertical line represents a probability and the rest of the plot is about density, the zero/one probabilities may be masked if density values are large even if the zero/one inflation is quite substantial. See \bold{Examples} how to extract the zero/one probabilities in the case these are hard to see from the plot.
+  Plotting the model implied densities is relatively slow due to the numerical integration involved in marginalizing over the latent variable. In the presence of zero and/or one inflation, model implied densities include the probability of zero and/or one scores by a vertical line. As this vertical line represents a probability and the rest of the plot is about density, the zero/one probabilities may be masked if density values are large even if the zero/one inflation is quite substantial. See \bold{Examples} for how to extract the zero/one probabilities in the case these are hard to see from the plot.
 }
 \value{
-  A matrix containing x-axis values (either the latent variable or the observed variable) and the y-axis values for each item.}
+  Invisibly, a list with components:
+  \item{x}{The x-axis values used (the latent variable grid, or the \eqn{[0,1]} item-score grid for \code{what="density"}).}
+  \item{out}{The corresponding y-axis values: a matrix with one column per item in \code{items} (one row per value of \code{x}), except for \code{what="tic"} where a single vector summed across items is returned.}
+}
 
 \author{ Dylan Molenaar \email{d.molenaar@uva.nl}}
 

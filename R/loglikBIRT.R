@@ -57,6 +57,11 @@ loglikBIRT=function(object,marginal=TRUE,nquad=15,silent=FALSE){
     }
   }
 
+  if(inflated=="none"){
+    zero_mask=one_mask=rep(0,nit)
+    zero_mask_matrix=one_mask_matrix=diag(0,nit)
+  }
+
   gamma0=gamma0_c%*%zero_mask_matrix
   gamma0[,zero_mask==0]=-Inf
   gamma1=gamma1_c%*%one_mask_matrix
@@ -69,32 +74,32 @@ loglikBIRT=function(object,marginal=TRUE,nquad=15,silent=FALSE){
     for(s in 1:nsamples){
       if(!silent) cat("Calculating conditional log_lik for posterior sample: ",s,"\r")
       for(p in 1:N){
-          ind=(z[p,]!=0) & (z[p,]!=1) & (!is.na(z[p,]))
-          ind0=(z[p,]==0) & (!is.na(z[p,]))
-          ind1=(z[p,]==1) & (!is.na(z[p,]))
-          prob01=stats::plogis(gamma1[s,ind]-alpha[s,ind]*theta[s,p]) - stats::plogis(gamma0[s,ind]-alpha[s,ind]*theta[s,p])
+        ind=(z[p,]!=0) & (z[p,]!=1) & (!is.na(z[p,]))
+        ind0=(z[p,]==0) & (!is.na(z[p,]))
+        ind1=(z[p,]==1) & (!is.na(z[p,]))
+        prob01=stats::plogis(gamma1[s,ind]-alpha[s,ind]*theta[s,p]) - stats::plogis(gamma0[s,ind]-alpha[s,ind]*theta[s,p])
 
-          if(model=="beta"){
-              a[ind] = exp(.5* (alpha[s,ind]*theta[s,p] + beta[s,ind]+ln_phi[s,ind]));
-              b[ind]  = exp(.5* (-alpha[s,ind]*theta[s,p] - beta[s,ind]+ln_phi[s,ind]));
-              out[ind]= prob01*stats::dbeta(z[p,ind],a[ind],b[ind])
-          }
-          if(model=="simplex")
-            out[ind] = prob01*dsimplex(z[p,ind],stats::plogis(beta[s,ind]+alpha[s,ind]*theta[s,p]),phi[s,ind])
+        if(model=="beta"){
+          a[ind] = exp(.5* (alpha[s,ind]*theta[s,p] + beta[s,ind]+ln_phi[s,ind]));
+          b[ind]  = exp(.5* (-alpha[s,ind]*theta[s,p] - beta[s,ind]+ln_phi[s,ind]));
+          out[ind]= prob01*stats::dbeta(z[p,ind],a[ind],b[ind])
+        }
+        if(model=="simplex")
+          out[ind] = prob01*dsimplex(z[p,ind],stats::plogis(beta[s,ind]+alpha[s,ind]*theta[s,p]),phi[s,ind])
 
-          if(model=="samejima")
-            out[ind]= prob01*1/(z[p,ind]*(1-z[p,ind]))*stats::dnorm(stats::qlogis(z[p,ind]),beta[s,ind]+alpha[s,ind]*theta[s,p],sqrt(phi[s,ind]))
+        if(model=="samejima")
+          out[ind]= prob01*1/(z[p,ind]*(1-z[p,ind]))*stats::dnorm(stats::qlogis(z[p,ind]),beta[s,ind]+alpha[s,ind]*theta[s,p],sqrt(phi[s,ind]))
 
-          if(model=="normal")
-            out[ind]= prob01*stats::dnorm(z[p,ind],beta[s,ind]+alpha[s,ind]*theta[s,p],sqrt(phi[s,ind]))
+        if(model=="normal")
+          out[ind]= prob01*stats::dnorm(z[p,ind],beta[s,ind]+alpha[s,ind]*theta[s,p],sqrt(phi[s,ind]))
 
-          out[ind0]=stats::plogis(gamma0[s,ind0]-alpha[s,ind0]*theta[s,p])
-          out[ind1]=1-stats::plogis(gamma1[s,ind1]-alpha[s,ind1]*theta[s,p])
-          log_lik[s,p,]=log(out)
+        out[ind0]=stats::plogis(gamma0[s,ind0]-alpha[s,ind0]*theta[s,p])
+        out[ind1]=1-stats::plogis(gamma1[s,ind1]-alpha[s,ind1]*theta[s,p])
+        log_lik[s,p,]=log(out)
 
       }
     }
-  log_lik=apply(log_lik,c(1,2),sum)
+    log_lik=apply(log_lik,c(1,2),sum)
   }
   if(marginal){
     Quad=statmod::gauss.quad(nquad,kind="hermite")

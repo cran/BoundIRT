@@ -3,7 +3,7 @@ dBIRT=function(z,alpha,beta,phi,gamma0=NULL,gamma1=NULL,model=c("beta","samejima
     if(phi<0) stop("The dispersion parameter phi should be larger than 0")
     if(is.null(gamma0)) gamma0=-Inf
     if(is.null(gamma1)) gamma1=Inf
-    if(any(z>1) | any(z<0)) stop("Item scores shoud be between 0 and 1")
+    if(any(z>1) | any(z<0)) stop("Item scores should be between 0 and 1")
 
  if(model=="beta"){
     marg=function(theta,z,beta,alpha,gamma0,gamma1,phi){

@@ -94,9 +94,9 @@ if(inflated=="both"){
   error=which((tmp_y - tmp_x)<=0,arr.ind=T)[,1]
 while(length(error>0)){
  propos.samples.i[error,]=MASS::mvrnorm(length(error),propos.me.i,propos.cov.i)
- tmp_x=propos.samples.i[,b1.ind-N]%*%zero_mask_matrix
+ tmp_x=propos.samples.i[,b0.ind-N]%*%zero_mask_matrix
  tmp_x[,zero_mask==0]=-Inf
- tmp_y=propos.samples.i[,b0.ind-N]%*%one_mask_matrix
+ tmp_y=propos.samples.i[,b1.ind-N]%*%one_mask_matrix
  tmp_y[,one_mask==0]=Inf
 
  error=which((tmp_y - tmp_x)<=0,arr.ind=T)[,1]
@@ -300,6 +300,6 @@ if(it==niter) stop("Iterative scheme did not converge, increase niter or tol")
 # ll=cbind(lla,llb)
 # DIC=2*mean(-2*apply(ll,2,sum))-sum(-2*dev.mean)
 # WAIC = -2*sum(log(apply(exp(ll),1,mean))) + 2 * sum(apply(ll,1,stats::var))
-return(list(r1=rev(r1)[1],l_star=l_star1))
+return(list(r1_hist=r1,l_star=l_star1))
 }
 

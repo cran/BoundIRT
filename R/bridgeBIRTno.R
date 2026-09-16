@@ -171,6 +171,6 @@ if(it==niter) stop("Iterative scheme did not converge, increase niter or tol")
 # ll=cbind(lla,llb)
 # DIC=2*mean(-2*apply(ll,2,sum))-sum(-2*dev.mean)
 # WAIC = -2*sum(log(apply(exp(ll),1,mean))) + 2 * sum(apply(ll,1,stats::var))
-return(list(r1=rev(r1)[1],l_star=l_star1))
+return(list(r1_hist=r1,l_star=l_star1))
 }
 

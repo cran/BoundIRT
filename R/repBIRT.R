@@ -1,12 +1,19 @@
 #' @export
+repBIRT <- function(x, ...) {
+  UseMethod("repBIRT")
+}
 
-repBIRT=function(object,nrep=1000,silent=FALSE){
-  mcmc=object$mcmc
-  model=object$model
-  inflated=object$inflated
-  N=nrow(object$z)
-  nit=ncol(object$z)
-  item.out=object$output
+#' @export
+#' @method repBIRT BoundIRT
+repBIRT.BoundIRT=function(x,nrep=1000,silent=FALSE,...){
+  mcmc=x$mcmc
+  model=x$model
+  inflated=x$inflated
+  N=nrow(x$z)
+  nit=ncol(x$z)
+  item.out=x$output
+  z=as.matrix(x$z)
+  z[z==-999]=NA
 
   alpha=rstan::extract(mcmc,"alpha")$"alpha"
   nsamples0=nrow(alpha)
@@ -21,6 +28,11 @@ repBIRT=function(object,nrep=1000,silent=FALSE){
   if(inflated=="zero" | inflated=="both") gamma0_c=rstan::extract(mcmc,"gamma0")$"gamma0"[index,] else gamma0_c=matrix(-Inf,nrep,nit)
   if(inflated=="one" | inflated=="both") gamma1_c=rstan::extract(mcmc,"gamma1")$"gamma1"[index,] else gamma1_c=matrix(Inf,nrep,nit)
 
+
+  if(inflated=="none"){
+    zero_mask=one_mask=rep(0,nit)
+    zero_mask_matrix=one_mask_matrix=diag(0,nit)
+  }
 
   if(inflated=="zero" | inflated=="both"){
     if(inflated=="zero"){
@@ -59,5 +71,8 @@ repBIRT=function(object,nrep=1000,silent=FALSE){
     z_rep[s,,]=rBIRT(N,nit,alpha[s,],beta[s,],phi[s,],theta[s,],gamma0[s,],gamma1[s,],model = model)
   }
   if(!silent) cat("\n")
-  return(z_rep)
+
+  output=list(z_rep=z_rep,z=z,N=N,nit=nit,model=model,inflated=inflated)
+  class(output)="repBIRT"
+  return(output)
 }

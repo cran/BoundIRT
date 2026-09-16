@@ -1,5 +1,6 @@
 \name{repBIRT}
 \alias{repBIRT}
+\alias{repBIRT.BoundIRT}
 
 \title{
   Simulate replicated datasets using the posterior parameter samples from a BoundIRT-object}
@@ -7,14 +8,16 @@
   To facilitate posterior predictive model checking, this function can be used to simulate replicated datasets for each of the samples from the posterior parameter distribution in a \code{BoundIRT}-object.}
 
 \usage{
-repBIRT(object, nrep=1000, silent=FALSE)
+repBIRT(x, ...)
+\method{repBIRT}{BoundIRT}(x, nrep=1000, silent=FALSE, ...)
 
 }
 \arguments{
 
-  \item{object}{A \code{BoundIRT}-object}
+  \item{x}{A \code{BoundIRT}-object}
   \item{nrep}{Number of replicated datasets to produce. See \bold{Details}.}
   \item{silent}{If TRUE no details are displayed about the progress}
+  \item{...}{Currently unused.}
 }
 
 \details{
@@ -22,7 +25,15 @@ repBIRT(object, nrep=1000, silent=FALSE)
 
 
 \value{
-  An array of size \code{nrep} by \code{N} by \code{nit} containing the replicated datasets.
+  An object of class \code{repBIRT}, which is a list containing:
+  \item{z_rep}{An array of size \code{nrep} by \code{N} by \code{nit} containing the replicated datasets.}
+  \item{z}{The \code{N} by \code{nit} matrix of observed item scores used to fit the model (missing values coded as \code{NA}).}
+  \item{N}{The number of persons.}
+  \item{nit}{The number of items.}
+  \item{model}{The fitted model.}
+  \item{inflated}{The type of zero-one inflation used.}
+
+  \code{\link{print.repBIRT}}, \code{\link{summary.repBIRT}} and \code{\link{plot.repBIRT}} methods are available for \code{repBIRT} objects: \code{print.repBIRT} gives a short overview of the replications, \code{summary.repBIRT} gives the mean, sd and percentiles of the per-item replication averages, and \code{plot.repBIRT} produces a \code{bayesplot::ppc_dens_overlay} density overlay plot for the requested item(s).
 }
 \references{
 Gabry J, Simpson D, Vehtari A, Betancourt M, Gelman A (2019). Visualization in
@@ -54,13 +65,14 @@ Gabry J, Simpson D, Vehtari A, Betancourt M, Gelman A (2019). Visualization in
 
  #generate 10 replicated datasets
  z_rep=repBIRT(out_beta,nrep=10)
+ z_rep
+
+ #mean, sd and percentiles of the replications, per item
+ summary(z_rep)
 
  #these can be used for e.g., posterior predictive checks
- #using the suggested bayesplot library
- if (requireNamespace("bayesplot", quietly = TRUE)) {
-   bayesplot::ppc_dens_overlay(Abasement[,1],z_rep[,,1])  #for item 1
-   bayesplot::ppc_dens_overlay(Abasement[,1],z_rep[,,2])  #for item 2, etc.
- }
+ plot(z_rep,items=1)      #density overlay for item 1
+ plot(z_rep,items=1:2)    #density overlay for items 1 and 2
 
 }
 \keyword{models}

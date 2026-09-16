@@ -1,5 +1,7 @@
 #' @export
 #' @method summary BoundIRT
 summary.BoundIRT=function(object, ...){
-  rstan::summary(object$mcmc, ...)
+  output=rstan::summary(object$mcmc, ...)
+  class(output)="summary.BoundIRT"
+  return(output)
 }

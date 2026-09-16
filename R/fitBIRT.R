@@ -9,11 +9,11 @@ fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("aut
     if(is.null(args$refresh)) refresh=max(iter/10, 1) else refresh=args$refresh
   }
 
-  if(any(z>1,na.rm=TRUE) | any(z<0,na.rm=TRUE)) stop("Item scores shoud be between 0 and 1")
+  if(any(z>1,na.rm=TRUE) | any(z<0,na.rm=TRUE)) stop("Item scores should be between 0 and 1")
 
   if(inflated=="none") if(any(z==0,na.rm=TRUE)|any(z==1,na.rm=TRUE)) stop("There are boundary responses in your data, use zero and/or one inflation, or inflated=\"auto\"")
   if(inflated=="zero") if(any(z==1,na.rm=TRUE)) stop("You use zero inflation, but there is one inflation in your data (as well)")
-  if(inflated=="one") if(any(z==0,na.rm=TRUE)) stop("You use one inflation, but there is one inflation in your data (as well)")
+  if(inflated=="one") if(any(z==0,na.rm=TRUE)) stop("You use one inflation, but there is zero inflation in your data (as well)")
 
    N=nrow(z)
    nit=ncol(z)
@@ -72,10 +72,8 @@ fitBIRT=function(z,model=c("beta","samejima","simplex","normal"),inflated=c("aut
 
 
    if(inflated=="none") for(jj in 1:nchains) inits[[jj]]=inits[[jj]][-c(5,6)]
-   if(inflated=="zero" | max(zero_inf)==1) for(jj in 1:nchains) inits[[jj]]=inits[[jj]][-c(6)]
-   if(inflated=="one"| max(one_inf)==1) for(jj in 1:nchains) inits[[jj]]=inits[[jj]][-c(5)]
-   if(max(zero_inf)==1) for(jj in 1:nchains) inits[[jj]]=inits[[jj]][-c(5)]
-   if(max(one_inf)==1) for(jj in 1:nchains) inits[[jj]]=inits[[jj]][-c(6)]
+   if(inflated=="zero" | max(one_inf)==1) for(jj in 1:nchains) inits[[jj]]=inits[[jj]][-c(6)]
+   if(inflated=="one"| max(zero_inf)==1) for(jj in 1:nchains) inits[[jj]]=inits[[jj]][-c(5)]
 
    if(is.null(warmup)) warmup = floor(iter/2)
    z[is.na(z)]=-999

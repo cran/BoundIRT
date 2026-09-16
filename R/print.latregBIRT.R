@@ -1,5 +1,5 @@
 #' @export
 #' @method print latregBIRT
 print.latregBIRT=function(x, digits=3, ...){
-  print(x$output, digits, ...)
+  print(round(x$output, digits), ...)
 }

@@ -1,15 +1,21 @@
 #' @export
-latregBIRT=function(formula,observed,latent, method=c("bayes","freq"),nboot=1000,prob=c(.025,.25,.50,.75,.975)){
+latregBIRT=function(formula,observed,latent, method=c("bayes","freq"),nboot=1000){
   method=match.arg(method)
   missing=any(is.na(observed))
-
-  if(!is.matrix(observed)) stop("'observed' needs to be a matrix with column names corresponding to the predictors in 'formula'")
   if( (!inherits(formula, "formula"))) stop("invalid formula, provide a formula in the form: VAR1~VAR2+VAR3+VAR4, where VAR1-VAR4 refer to either observed variables in 'observed' or latent variables in 'latent'")
-  if(is.null(names(latent))) stop("'latent' should be a named list with it's named entries corresponding to the latent variables in 'formula'")
-  if(is.null(colnames(observed))) stop("'observed' should have column names that correspond to the obserbed variables in 'formula'")
-  if (!is.numeric(prob)) stop("'prob' need to be numeric")
-  if(any(prob < 0 | prob > 1)) stop("'prob' need to be between 0 and 1")
-  if(any(diff(prob) <= 0)) stop("'prob need to be strictly increasing")
+  if(!is.matrix(observed)) stop("'observed' needs to be a matrix with column names corresponding to the predictors in 'formula'")
+  if(is.null(names(latent))) stop("'latent' should be a named list with its named entries corresponding to the latent variables in 'formula'")
+  if(is.null(colnames(observed))) stop("'observed' should have column names that correspond to the observed variables in 'formula'")
+
+  vars=all.vars(formula)
+  track=rep(FALSE,length(vars))
+  lat_var=names(latent)
+  observed_var=colnames(observed)
+  for(i in 1:length(vars))
+    if((vars[i]%in%observed_var)==FALSE & (vars[i]%in%lat_var)==FALSE) track[i]=TRUE
+
+  if(any(track)) stop("\n\ndata of the following variables are missing, provide these in 'observed' or 'latent':\n-",
+                  paste(vars[track], collapse = "\n-"))
 
   z0=latent[[1]]$z
   if(!all(sapply(latent,function(x) nrow(x$z)==nrow(z0)))) stop("latent provided are likely based on different (sub) samples, please estimate the models on the same subjects")
@@ -19,12 +25,6 @@ latregBIRT=function(formula,observed,latent, method=c("bayes","freq"),nboot=1000
 
   n_draws=nrow(theta_post0)
   N=nrow(z0)
-
-  lat_var=names(latent)
-  observed_var=colnames(observed)
-
-  if(!all(all.vars(formula[[2]])%in%c(lat_var,observed_var))) stop("all variables in 'formula' should correspond to the column names in matrix 'observed' or to the named entries in 'latent'")
-  if(!all(all.vars(formula[[3]])%in%c(lat_var,observed_var))) stop("all variables in 'formula' should correspond to the column names in matrix 'observed' or to the named entries in 'latent'")
 
   nms_lat=c(lat_var[lat_var%in%all.vars(formula[[2]])],lat_var[lat_var%in%all.vars(formula[[3]])])
   nms_obs=c(observed_var[observed_var%in%all.vars(formula[[2]])],observed_var[observed_var%in%all.vars(formula[[3]])])
@@ -111,7 +111,7 @@ latregBIRT=function(formula,observed,latent, method=c("bayes","freq"),nboot=1000
               mask <- stats::complete.cases(all[, c(i, j)])
               Np=sum(mask)
             }
-            corcov[i,j]=1/(Np-1)*t(all[mask,i]-mu[i])%*%diag(weights[mask]/(r_all[mask,i]*r_all[mask,j]))%*%((all[mask,j]-mu[j]))
+            corcov[i,j]=1/(Np-1)*crossprod(all[mask,i]-mu[i], (weights[mask]/(r_all[mask,i]*r_all[mask,j]))*(all[mask,j]-mu[j]))
           }
           if(i==j){
             if(missing){
@@ -128,14 +128,12 @@ latregBIRT=function(formula,observed,latent, method=c("bayes","freq"),nboot=1000
       covXY=corcov[all.vars(formula[[3]]),all.vars(formula[[2]])]
       covX=corcov[all.vars(formula[[3]]),all.vars(formula[[3]])]
 
-      b=solve(covX)%*%covXY
+      b=solve(covX,covXY)
       ests[ii+1,]=c(b)
     }
-    output0=t(matrix(colMeans(ests[-1,])))
+    output0=t(matrix(colMeans(ests[-1,,drop=FALSE])))
     output0=rbind(output0,apply(ests[-1,1:npar,drop=FALSE],2,stats::sd))
     rownames(output0)=c("mean","sd")
-    output0=rbind(output0,apply(ests[-1,1:npar,drop=FALSE],2,stats::quantile,prob=prob))
-    if(length(prob)==1) rownames(output0)[3]=paste0(prob*100,"%")
     nms=paste(rep(all.vars(formula[[2]]),each=npred),"~",rep(all.vars(formula[[3]])))
     colnames(output0)=nms
     colnames(ests)=nms
@@ -213,7 +211,7 @@ latregBIRT=function(formula,observed,latent, method=c("bayes","freq"),nboot=1000
               mask <- stats::complete.cases(all[, c(i, j)])
               Np=sum(mask)
             }
-            corcov[i,j]=1/(Np-1)*t(all[mask,i]-mu[i])%*%diag(1/(r_all[mask,i]*r_all[mask,j]))%*%((all[mask,j]-mu[j]))
+            corcov[i,j]=1/(Np-1)*crossprod(all[mask,i]-mu[i], (all[mask,j]-mu[j])/(r_all[mask,i]*r_all[mask,j]))
           }
           if(i==j){
             if(missing){
@@ -230,7 +228,7 @@ latregBIRT=function(formula,observed,latent, method=c("bayes","freq"),nboot=1000
       covXY=corcov[all.vars(formula[[3]]),all.vars(formula[[2]])]
       covX=corcov[all.vars(formula[[3]]),all.vars(formula[[3]])]
 
-      b=solve(covX)%*%covXY
+      b=solve(covX,covXY)
       ests[ii+1,]=c(b)
     }
     se_ests=apply(ests[-1,,drop=FALSE],2,stats::sd)
@@ -241,7 +239,7 @@ latregBIRT=function(formula,observed,latent, method=c("bayes","freq"),nboot=1000
     colnames(output0)=nms
   }
 
-  results=list(output=output0,samples=ests[-1,])
+  results=list(output=output0,samples=ests[-1,,drop=FALSE])
   class(results)="latregBIRT"
   return(results)
 }

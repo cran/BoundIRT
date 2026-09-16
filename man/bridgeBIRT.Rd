@@ -1,5 +1,6 @@
 \name{bridgeBIRT}
 \alias{bridgeBIRT}
+\alias{bridgeBIRT.BoundIRT}
 
 \title{
   Estimate fully marginalized log-likelihood  using bridge sampling.}
@@ -8,14 +9,16 @@
 }
 
 \usage{
-bridgeBIRT(object,niter=10000,tol=1e-7,silent=FALSE)
+bridgeBIRT(x, ...)
+\method{bridgeBIRT}{BoundIRT}(x,niter=10000,tol=1e-7,silent=FALSE,...)
 }
 \arguments{
 
-  \item{object}{A \code{BoundIRT}-object.}
+  \item{x}{A \code{BoundIRT}-object.}
   \item{niter}{Number of iterations of the algorithm.}
   \item{tol}{Tolerance for the algorithm. Algorithm stops if the change in \eqn{\log(r_1)} between subsequent iterations is smaller than this value, see \bold{Details}.}
   \item{silent}{If TRUE no progress is displayed during estimation.}
+  \item{...}{Currently unused.}
 }
 
 \details{
@@ -24,10 +27,13 @@ In bridge sampling, a so-called bridge function is used to estimate the fully ma
 To improve numerical stability and avoid overflow in the \code{exp()} function, we follow the approach described in Appendix B of Gronau et al. (2017). Specifically, the median log-likelihood value, \eqn{l^\star}, is subtracted from the log-marginal likelihood, and only the remaining component, \eqn{r_1}, is estimated. After the iterative scheme has converged, these two components are recombined to obtain the final estimate of the marginal likelihood.
 }
 \value{
-  A list containing:
+  An object of class \code{bridgeBIRT}, a list containing:
   \item{log_ml}{The fully marginalized log-likelihood.}
   \item{r1}{The estimate of \eqn{r_1}.}
-  \item{l_start}{The value of \eqn{l^\star} used (median log-likelihood across posterior samples).}
+  \item{l_star}{The value of \eqn{l^\star} used (median log-likelihood across posterior samples).}
+  \item{r1_hist}{The history of \eqn{r_1} estimates across the iterations of the algorithm.}
+
+  \code{\link{summary.bridgeBIRT}} and \code{\link{plot.bridgeBIRT}} methods are available for \code{bridgeBIRT} objects.
   }
 
 \references{
@@ -57,10 +63,8 @@ Meng, X. L., & Wong, W. H. (1996). Simulating ratios of normalizing constants vi
   \donttest{
   # read in the pre-estimated object containing the Abasement results
   # for the Beta IRT model and estimate the marginal likelihood
-  \donttest{
   data(out_beta)
   bridgeBIRT(out_beta)
-  }
   }
 
 }

@@ -7,8 +7,8 @@ data {
   int<lower=0> N;
   int<lower=0> nit;
   matrix[N,nit] z;
-  int<lower=0> zero_inf[nit];
-  int<lower=0> one_inf[nit];
+  array[nit] int<lower=0> zero_inf;
+  array[nit] int<lower=0> one_inf;
   int<lower=0> n_zero;
   int<lower=0> n_one;
   
@@ -33,9 +33,9 @@ transformed parameters{
   vector[nit] gamma0_star;
   vector[nit] gamma1_star;
   for(i in 1:nit){
-    if(zero_inf[i]==0) gamma0_star[i]=-10; #only needed as a lower bound for gamma1_star (if only one inflation)
+    if(zero_inf[i]==0) gamma0_star[i]=-10; //only needed as a lower bound for gamma1_star (if only one inflation)
     if(zero_inf[i]!=0) gamma0_star[i]=gamma0[zero_inf[i]];
-    if(one_inf[i]==0) gamma1_star[i]=10; #arbitrary, not used ;
+    if(one_inf[i]==0) gamma1_star[i]=10; //arbitrary, not used ;
     if(one_inf[i]!=0) gamma1_star[i]=gamma1[one_inf[i]];
   }
 }

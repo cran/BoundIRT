@@ -105,6 +105,9 @@ fitBIRT(z,
    \item{ output}{The posterior means and standard deviations of the item parameters.}
    \item{ theta}{The posterior means and standard deviations of the person parameters.}
    \item{ mcmc}{ The \code{stanfit} object containing all sampling results. See \code{\link[rstan:stanfit-class]{stanfit}}.}
+   \item{ z}{The item score matrix provided in argument \code{z}, with missing values coded as \code{-999}.}
+   \item{ model}{The fitted model, i.e. (one of) the options passed to argument \code{model}.}
+   \item{ inflated}{The kind of zero-one inflation used. Differs from the \code{inflated} argument if \code{inflated="auto"} was used, in which case this is the kind of inflation that was detected in \code{z} (one of \code{"none"}, \code{"zero"}, \code{"one"}, or \code{"both"}).}
     \item{ prior}{ The prior standard deviations used in the list format discussed above.}
 
 For the \code{BoundIRT} object, the following methods are available:
@@ -112,6 +115,10 @@ For the \code{BoundIRT} object, the following methods are available:
   \item{plot.BoundIRT}{which provides various IRT plotting facilities, see \code{\link{plot.BoundIRT}}}
   \item{print.BoundIRT}{which gives the posterior means and standard deviations of the item parameters.}
   \item{coef.BoundIRT}{which returns the posterior means of  the item parameters, see \code{\link{coef.BoundIRT}}.}
+  \item{mcmc.BoundIRT}{which returns the underlying \code{stanfit} object (same as element \code{mcmc} above).}
+  \item{loo.BoundIRT, waic.BoundIRT}{which calculate the marginal LOOIC and WAIC using \code{\link{loglikBIRT}} and R-package \code{loo}.}
+  \item{bridgeBIRT.BoundIRT}{which uses bridge sampling to estimate the fully marginalized log-likelihood, see \code{\link{bridgeBIRT}}.}
+  \item{repBIRT.BoundIRT}{which simulates replicated datasets for posterior predictive checking, see \code{\link{repBIRT}}.}
 }
 \references{
 

@@ -5,9 +5,9 @@ rBIRT=function(N,nit,alpha,beta,phi,theta,gamma0=NULL,gamma1=NULL,model=c("beta"
   if(length(theta)!=N) stop("Person parameter vector needs to be of length N")
   ln_phi=log(phi)
   if(is.null(gamma0)) gamma0=rep(-Inf,nit)
-    else if(length(gamma0)!=nit) stop("Inflation parameter vectors needs to be of length nit")
+    else if(length(gamma0)!=nit) stop("Inflation parameter vectors need to be of length nit")
   if(is.null(gamma1)) gamma1=rep(Inf,nit)
-    else if(length(gamma1)!=nit) stop("Inflation parameter vectors needs to be of length nit")
+    else if(length(gamma1)!=nit) stop("Inflation parameter vectors need to be of length nit")
 
   z=matrix(,N,nit)
   if(model=="beta"){

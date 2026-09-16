@@ -37,7 +37,7 @@ rBIRT(N,nit,alpha,beta,phi,theta,
      }
 
 \details{
-  If arguments gamma0 and gamma1 are not provided, data is simulated according to the conventional models. Zero and one inflation can be introduced seperately by only providing gamma0 or gamma1, or zero and one inflation can both be introduced by specifying both gamma0 and gamma1. If the interest is in simulating some -but not all- items with zero and/or one inflation, the uninflated items can be coded as -Inf in gamma0 and Inf in gamma1. See \link{fitBIRT} for the exact parameterization of the models.}
+  If arguments gamma0 and gamma1 are not provided, data is simulated according to the conventional models. Zero and one inflation can be introduced separately by only providing gamma0 or gamma1, or zero and one inflation can both be introduced by specifying both gamma0 and gamma1. If the interest is in simulating some -but not all-, items with zero and/or one inflation, the uninflated items can be coded as -Inf in gamma0 and Inf in gamma1. See \link{fitBIRT} for the exact parameterization of the models.}
 
 
 \value{
@@ -66,7 +66,7 @@ responses. \emph{Applied Psychological Measurement}, \bold{31}(1), 47-73.
 \doi{10.1177/0146621605287691}
 
 Samejima, F. (1973). Homogeneous case of the continuous response model. \emph{Psychometrika},
-\bold{38}(2), 203-219.\doi{10.1007/BF02291114}
+\bold{38}(2), 203-219. \doi{10.1007/BF02291114}
 
 Stan Development Team (2025). RStan: the R interface to Stan. R package version 2.32.7.
 \url{https://mc-stan.org/}

@@ -41,7 +41,7 @@ rsimpl=function (n = 1, m, s) {
     if((h1*h2 < 0)) tmp[i] <- stats::uniroot(h, interval)$root
     else{
       tmp[i]=NA
-      warning("NA's produced is simulating simplex IRT responses - stats::uniroot() failed")
+      warning("NAs produced in simulating simplex IRT responses - stats::uniroot() failed")
     }
   }
   return(tmp)
